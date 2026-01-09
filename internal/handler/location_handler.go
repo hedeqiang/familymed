@@ -1,10 +1,12 @@
 package handler
 
 import (
+	"github.com/hedeqiang/familymed/internal/entity"
+	"github.com/hedeqiang/familymed/internal/dto/request"
+
 	"strconv"
 
 	"github.com/gin-gonic/gin"
-	"github.com/hedeqiang/familymed/internal/model"
 	"github.com/hedeqiang/familymed/internal/service"
 	"github.com/hedeqiang/familymed/pkg/response"
 )
@@ -28,7 +30,7 @@ func NewLocationHandler() *LocationHandler {
 // @Accept json
 // @Produce json
 // @Param family_id path uint true "家庭ID"
-// @Param request body model.CreateLocationRequest true "位置信息"
+// @Param request body request.CreateLocationRequest true "位置信息"
 // @Success 200 {object} response.Response{data=model.Location}
 // @Router /api/v1/family/{family_id}/locations [post]
 func (h *LocationHandler) CreateLocation(c *gin.Context) {
@@ -39,7 +41,7 @@ func (h *LocationHandler) CreateLocation(c *gin.Context) {
 		return
 	}
 
-	var req model.CreateLocationRequest
+	var req request.CreateLocationRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		response.ErrorWithMsg(c, response.CodeInvalidParams, "无效的请求参数: "+err.Error())
 		return
@@ -62,7 +64,7 @@ func (h *LocationHandler) CreateLocation(c *gin.Context) {
 // @Produce json
 // @Param family_id path uint true "家庭ID"
 // @Param location_id path uint true "位置ID"
-// @Param request body model.UpdateLocationRequest true "更新内容"
+// @Param request body request.UpdateLocationRequest true "更新内容"
 // @Success 200 {object} response.Response
 // @Router /api/v1/family/{family_id}/locations/{location_id} [put]
 func (h *LocationHandler) UpdateLocation(c *gin.Context) {
@@ -80,7 +82,7 @@ func (h *LocationHandler) UpdateLocation(c *gin.Context) {
 		return
 	}
 
-	var req model.UpdateLocationRequest
+	var req request.UpdateLocationRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		response.ErrorWithMsg(c, response.CodeInvalidParams, "无效的请求参数: "+err.Error())
 		return
@@ -169,7 +171,7 @@ func (h *LocationHandler) GetLocationDetail(c *gin.Context) {
 // @Produce json
 // @Param family_id path uint true "家庭ID"
 // @Param parent_id query uint false "父位置ID(获取子位置)"
-// @Success 200 {object} response.Response{data=[]model.Location}
+// @Success 200 {object} response.Response{data=[]entity.Location}
 // @Router /api/v1/family/{family_id}/locations [get]
 func (h *LocationHandler) GetLocationList(c *gin.Context) {
 	familyIDStr := c.Param("family_id")
@@ -181,7 +183,7 @@ func (h *LocationHandler) GetLocationList(c *gin.Context) {
 
 	// 检查是否指定了父ID
 	parentIDStr := c.Query("parent_id")
-	var locations []model.Location
+	var locations []entity.Location
 
 	if parentIDStr == "" {
 		// 获取所有位置
@@ -212,7 +214,7 @@ func (h *LocationHandler) GetLocationList(c *gin.Context) {
 // @Accept json
 // @Produce json
 // @Param family_id path uint true "家庭ID"
-// @Success 200 {object} response.Response{data=[]model.LocationWithChildren}
+// @Success 200 {object} response.Response{data=[]dto.LocationWithChildren}
 // @Router /api/v1/family/{family_id}/locations/tree [get]
 func (h *LocationHandler) GetLocationTree(c *gin.Context) {
 	familyIDStr := c.Param("family_id")

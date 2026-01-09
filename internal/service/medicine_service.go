@@ -3,30 +3,32 @@ package service
 import (
 	"errors"
 	"fmt"
+	"github.com/hedeqiang/familymed/internal/dto/request"
+	"github.com/hedeqiang/familymed/internal/dto/response"
 	"time"
 
-	"github.com/hedeqiang/familymed/internal/model"
+	"github.com/hedeqiang/familymed/internal/entity"
 	"github.com/hedeqiang/familymed/internal/repository"
 )
 
 // MedicineService 药品服务接口
 type MedicineService interface {
 	// OCR识别
-	RecognizeMedicine(imageURL string) (*model.MedicineRecognizeResponse, error)
+	RecognizeMedicine(imageURL string) (*response.MedicineRecognizeResponse, error)
 
 	// 药品基础库查询
-	SearchMedicineByName(keyword string, limit int) ([]model.Medicine, error)
-	FindMedicineByBarcode(barcode string) (*model.Medicine, error)
+	SearchMedicineByName(keyword string, limit int) ([]entity.Medicine, error)
+	FindMedicineByBarcode(barcode string) (*entity.Medicine, error)
 
 	// 用户药品CRUD
-	AddMedicine(req *model.AddMedicineRequest, familyID uint) (*model.UserMedicine, error)
-	UpdateMedicine(id uint, req *model.UpdateMedicineRequest, familyID uint) error
+	AddMedicine(req *request.AddMedicineRequest, familyID uint) (*entity.UserMedicine, error)
+	UpdateMedicine(id uint, req *request.UpdateMedicineRequest, familyID uint) error
 	DeleteMedicine(id uint, familyID uint) error
-	GetMedicineByID(id uint, familyID uint) (*model.UserMedicine, error)
-	GetMedicineList(req *model.MedicineListRequest) ([]model.UserMedicine, int64, error)
+	GetMedicineByID(id uint, familyID uint) (*entity.UserMedicine, error)
+	GetMedicineList(req *request.MedicineListRequest) ([]entity.UserMedicine, int64, error)
 
 	// 过期管理
-	GetExpiringMedicines(familyID uint, days int) ([]model.UserMedicine, error)
+	GetExpiringMedicines(familyID uint, days int) ([]entity.UserMedicine, error)
 	UpdateMedicineStatus(id uint, status int8) error
 	CheckAndUpdateExpiredMedicines(familyID uint) error
 }
@@ -46,7 +48,7 @@ func NewMedicineService() MedicineService {
 }
 
 // RecognizeMedicine OCR识别药品
-func (s *medicineService) RecognizeMedicine(imageURL string) (*model.MedicineRecognizeResponse, error) {
+func (s *medicineService) RecognizeMedicine(imageURL string) (*response.MedicineRecognizeResponse, error) {
 	if imageURL == "" {
 		return nil, errors.New("image URL is required")
 	}
@@ -78,9 +80,9 @@ func (s *medicineService) RecognizeMedicine(imageURL string) (*model.MedicineRec
 }
 
 // SearchMedicineByName 根据名称搜索药品基础库
-func (s *medicineService) SearchMedicineByName(keyword string, limit int) ([]model.Medicine, error) {
+func (s *medicineService) SearchMedicineByName(keyword string, limit int) ([]entity.Medicine, error) {
 	if keyword == "" {
-		return []model.Medicine{}, nil
+		return []entity.Medicine{}, nil
 	}
 
 	if limit <= 0 {
@@ -91,7 +93,7 @@ func (s *medicineService) SearchMedicineByName(keyword string, limit int) ([]mod
 }
 
 // FindMedicineByBarcode 根据条形码查找药品基础库
-func (s *medicineService) FindMedicineByBarcode(barcode string) (*model.Medicine, error) {
+func (s *medicineService) FindMedicineByBarcode(barcode string) (*entity.Medicine, error) {
 	if barcode == "" {
 		return nil, errors.New("barcode is required")
 	}
@@ -100,9 +102,9 @@ func (s *medicineService) FindMedicineByBarcode(barcode string) (*model.Medicine
 }
 
 // AddMedicine 添加用户药品
-func (s *medicineService) AddMedicine(req *model.AddMedicineRequest, familyID uint) (*model.UserMedicine, error) {
+func (s *medicineService) AddMedicine(req *request.AddMedicineRequest, familyID uint) (*entity.UserMedicine, error) {
 	// 构建用户药品记录
-	medicine := &model.UserMedicine{
+	medicine := &entity.UserMedicine{
 		FamilyID:       familyID,
 		Name:           req.Name,
 		Manufacturer:   req.Manufacturer,
@@ -143,7 +145,7 @@ func (s *medicineService) AddMedicine(req *model.AddMedicineRequest, familyID ui
 }
 
 // UpdateMedicine 更新用户药品
-func (s *medicineService) UpdateMedicine(id uint, req *model.UpdateMedicineRequest, familyID uint) error {
+func (s *medicineService) UpdateMedicine(id uint, req *request.UpdateMedicineRequest, familyID uint) error {
 	// 检查药品是否存在且属于该家庭
 	medicine, err := s.medicineRepo.FindByID(id)
 	if err != nil {
@@ -205,7 +207,7 @@ func (s *medicineService) DeleteMedicine(id uint, familyID uint) error {
 }
 
 // GetMedicineByID 获取药品详情
-func (s *medicineService) GetMedicineByID(id uint, familyID uint) (*model.UserMedicine, error) {
+func (s *medicineService) GetMedicineByID(id uint, familyID uint) (*entity.UserMedicine, error) {
 	medicine, err := s.medicineRepo.FindByID(id)
 	if err != nil {
 		return nil, fmt.Errorf("medicine not found: %w", err)
@@ -220,12 +222,12 @@ func (s *medicineService) GetMedicineByID(id uint, familyID uint) (*model.UserMe
 }
 
 // GetMedicineList 获取药品列表
-func (s *medicineService) GetMedicineList(req *model.MedicineListRequest) ([]model.UserMedicine, int64, error) {
+func (s *medicineService) GetMedicineList(req *request.MedicineListRequest) ([]entity.UserMedicine, int64, error) {
 	return s.medicineRepo.FindByConditions(req)
 }
 
 // GetExpiringMedicines 获取即将过期的药品
-func (s *medicineService) GetExpiringMedicines(familyID uint, days int) ([]model.UserMedicine, error) {
+func (s *medicineService) GetExpiringMedicines(familyID uint, days int) ([]entity.UserMedicine, error) {
 	if days <= 0 {
 		days = 30 // 默认30天
 	}
@@ -241,7 +243,7 @@ func (s *medicineService) UpdateMedicineStatus(id uint, status int8) error {
 // CheckAndUpdateExpiredMedicines 检查并更新过期药品状态
 func (s *medicineService) CheckAndUpdateExpiredMedicines(familyID uint) error {
 	// 获取该家庭所有药品
-	req := &model.MedicineListRequest{
+	req := &request.MedicineListRequest{
 		FamilyID: familyID,
 		Page:     1,
 		PageSize: 1000, // 足够大的值获取所有药品

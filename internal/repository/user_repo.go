@@ -1,17 +1,17 @@
 package repository
 
 import (
-	"github.com/hedeqiang/familymed/internal/model"
+	"github.com/hedeqiang/familymed/internal/entity"
 	"github.com/hedeqiang/familymed/pkg/database"
 	"gorm.io/gorm"
 )
 
 // UserRepository 用户数据访问接口
 type UserRepository interface {
-	FindByOpenID(openid string) (*model.User, error)
-	FindByID(id uint) (*model.User, error)
-	Create(user *model.User) error
-	Update(user *model.User) error
+	FindByOpenID(openid string) (*entity.User, error)
+	FindByID(id uint) (*entity.User, error)
+	Create(user *entity.User) error
+	Update(user *entity.User) error
 	Delete(id uint) error
 }
 
@@ -28,8 +28,8 @@ func NewUserRepository() UserRepository {
 }
 
 // FindByOpenID 根据OpenID查找用户
-func (r *userRepository) FindByOpenID(openid string) (*model.User, error) {
-	var user model.User
+func (r *userRepository) FindByOpenID(openid string) (*entity.User, error) {
+	var user entity.User
 	err := r.db.Where("openid = ?", openid).First(&user).Error
 	if err != nil {
 		return nil, err
@@ -38,8 +38,8 @@ func (r *userRepository) FindByOpenID(openid string) (*model.User, error) {
 }
 
 // FindByID 根据ID查找用户
-func (r *userRepository) FindByID(id uint) (*model.User, error) {
-	var user model.User
+func (r *userRepository) FindByID(id uint) (*entity.User, error) {
+	var user entity.User
 	err := r.db.First(&user, id).Error
 	if err != nil {
 		return nil, err
@@ -48,16 +48,16 @@ func (r *userRepository) FindByID(id uint) (*model.User, error) {
 }
 
 // Create 创建用户
-func (r *userRepository) Create(user *model.User) error {
+func (r *userRepository) Create(user *entity.User) error {
 	return r.db.Create(user).Error
 }
 
 // Update 更新用户
-func (r *userRepository) Update(user *model.User) error {
+func (r *userRepository) Update(user *entity.User) error {
 	return r.db.Save(user).Error
 }
 
 // Delete 删除用户
 func (r *userRepository) Delete(id uint) error {
-	return r.db.Delete(&model.User{}, id).Error
+	return r.db.Delete(&entity.User{}, id).Error
 }

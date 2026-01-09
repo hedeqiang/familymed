@@ -1,10 +1,11 @@
 package handler
 
 import (
+	"github.com/hedeqiang/familymed/internal/dto/request"
+
 	"strconv"
 
 	"github.com/gin-gonic/gin"
-	"github.com/hedeqiang/familymed/internal/model"
 	"github.com/hedeqiang/familymed/internal/service"
 	"github.com/hedeqiang/familymed/pkg/response"
 )
@@ -27,11 +28,11 @@ func NewMedicineHandler() *MedicineHandler {
 // @Tags medicine
 // @Accept json
 // @Produce json
-// @Param request body model.MedicineRecognizeRequest true "识别请求"
-// @Success 200 {object} response.Response{data=model.MedicineRecognizeResponse}
+// @Param request body request.MedicineRecognizeRequest true "识别请求"
+// @Success 200 {object} response.Response{data=dto.MedicineRecognizeResponse}
 // @Router /api/v1/medicines/recognize [post]
 func (h *MedicineHandler) RecognizeMedicine(c *gin.Context) {
-	var req model.MedicineRecognizeRequest
+	var req request.MedicineRecognizeRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		response.ErrorWithMsg(c, response.CodeInvalidParams, "无效的请求参数: "+err.Error())
 		return
@@ -110,7 +111,7 @@ func (h *MedicineHandler) GetMedicineByBarcode(c *gin.Context) {
 // @Accept json
 // @Produce json
 // @Param family_id path uint true "家庭ID"
-// @Param request body model.AddMedicineRequest true "药品信息"
+// @Param request body request.AddMedicineRequest true "药品信息"
 // @Success 200 {object} response.Response{data=model.UserMedicine}
 // @Router /api/v1/family/{family_id}/medicines [post]
 func (h *MedicineHandler) AddMedicine(c *gin.Context) {
@@ -121,7 +122,7 @@ func (h *MedicineHandler) AddMedicine(c *gin.Context) {
 		return
 	}
 
-	var req model.AddMedicineRequest
+	var req request.AddMedicineRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		response.ErrorWithMsg(c, response.CodeInvalidParams, "无效的请求参数: "+err.Error())
 		return
@@ -144,7 +145,7 @@ func (h *MedicineHandler) AddMedicine(c *gin.Context) {
 // @Produce json
 // @Param family_id path uint true "家庭ID"
 // @Param medicine_id path uint true "药品ID"
-// @Param request body model.UpdateMedicineRequest true "更新内容"
+// @Param request body request.UpdateMedicineRequest true "更新内容"
 // @Success 200 {object} response.Response
 // @Router /api/v1/family/{family_id}/medicines/{medicine_id} [put]
 func (h *MedicineHandler) UpdateMedicine(c *gin.Context) {
@@ -162,7 +163,7 @@ func (h *MedicineHandler) UpdateMedicine(c *gin.Context) {
 		return
 	}
 
-	var req model.UpdateMedicineRequest
+	var req request.UpdateMedicineRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		response.ErrorWithMsg(c, response.CodeInvalidParams, "无效的请求参数: "+err.Error())
 		return
@@ -266,7 +267,7 @@ func (h *MedicineHandler) GetMedicineList(c *gin.Context) {
 		return
 	}
 
-	var req model.MedicineListRequest
+	var req request.MedicineListRequest
 	req.FamilyID = uint(familyID)
 
 	// 解析查询参数

@@ -2,8 +2,10 @@ package service
 
 import (
 	"errors"
+	"github.com/hedeqiang/familymed/internal/dto/request"
+	"github.com/hedeqiang/familymed/internal/dto/response"
 
-	"github.com/hedeqiang/familymed/internal/model"
+	"github.com/hedeqiang/familymed/internal/entity"
 	"github.com/hedeqiang/familymed/internal/repository"
 	"github.com/hedeqiang/familymed/pkg/utils"
 	"gorm.io/gorm"
@@ -11,9 +13,9 @@ import (
 
 // UserService 用户业务逻辑接口
 type UserService interface {
-	Login(openid string, unionID string) (*model.UserLoginResponse, error)
-	GetUserProfile(userID uint) (*model.User, error)
-	UpdateUserProfile(userID uint, req *model.UserProfileRequest) error
+	Login(openid string, unionID string) (*response.UserLoginResponse, error)
+	GetUserProfile(userID uint) (*entity.User, error)
+	UpdateUserProfile(userID uint, req *request.UserProfileRequest) error
 }
 
 // userService 用户业务逻辑实现
@@ -29,14 +31,14 @@ func NewUserService() UserService {
 }
 
 // Login 用户登录/注册
-func (s *userService) Login(openid string, unionID string) (*model.UserLoginResponse, error) {
+func (s *userService) Login(openid string, unionID string) (*response.UserLoginResponse, error) {
 	// 查找用户
 	user, err := s.userRepo.FindByOpenID(openid)
 
 	// 用户不存在则创建
 	if err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
-			user = &model.User{
+			user = &entity.User{
 				OpenID:  openid,
 				UnionID: unionID,
 				Status:  1,
@@ -55,19 +57,19 @@ func (s *userService) Login(openid string, unionID string) (*model.UserLoginResp
 		return nil, err
 	}
 
-	return &model.UserLoginResponse{
+	return &response.UserLoginResponse{
 		Token:    token,
 		UserInfo: user,
 	}, nil
 }
 
 // GetUserProfile 获取用户信息
-func (s *userService) GetUserProfile(userID uint) (*model.User, error) {
+func (s *userService) GetUserProfile(userID uint) (*entity.User, error) {
 	return s.userRepo.FindByID(userID)
 }
 
 // UpdateUserProfile 更新用户信息
-func (s *userService) UpdateUserProfile(userID uint, req *model.UserProfileRequest) error {
+func (s *userService) UpdateUserProfile(userID uint, req *request.UserProfileRequest) error {
 	user, err := s.userRepo.FindByID(userID)
 	if err != nil {
 		return err

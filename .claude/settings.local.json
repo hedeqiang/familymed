@@ -5,7 +5,10 @@
       "Bash(go mod init:*)",
       "Bash(go mod tidy:*)",
       "Bash(go get:*)",
-      "Bash(go build:*)"
+      "Bash(go build:*)",
+      "Bash(find:*)",
+      "Bash(git checkout:*)",
+      "Bash(gofmt:*)"
     ]
   }
 }

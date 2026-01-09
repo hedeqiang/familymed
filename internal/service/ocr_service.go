@@ -6,13 +6,13 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/hedeqiang/familymed/internal/model"
+	"github.com/hedeqiang/familymed/internal/dto/response"
 	llm "github.com/hedeqiang/familymed/internal/service/llm"
 )
 
 // OCRService OCR识别服务接口
 type OCRService interface {
-	RecognizeMedicine(imageURL string) (*model.MedicineRecognizeResponse, error)
+	RecognizeMedicine(imageURL string) (*response.MedicineRecognizeResponse, error)
 }
 
 // ocrService OCR识别服务实现
@@ -28,7 +28,7 @@ func NewOCRService() OCRService {
 }
 
 // RecognizeMedicine 识别药品信息
-func (s *ocrService) RecognizeMedicine(imageURL string) (*model.MedicineRecognizeResponse, error) {
+func (s *ocrService) RecognizeMedicine(imageURL string) (*response.MedicineRecognizeResponse, error) {
 	if imageURL == "" {
 		return nil, errors.New("image URL is required")
 	}
@@ -80,7 +80,7 @@ func (s *ocrService) RecognizeMedicine(imageURL string) (*model.MedicineRecogniz
 	jsonStr := extractJSON(content)
 
 	// 解析识别结果
-	var result model.MedicineRecognizeResponse
+	var result response.MedicineRecognizeResponse
 	if err := json.Unmarshal([]byte(jsonStr), &result); err != nil {
 		return nil, fmt.Errorf("failed to parse recognition result: %w, content: %s", err, content)
 	}

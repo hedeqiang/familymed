@@ -1,10 +1,8 @@
-package model
+package entity
 
-import (
-	"time"
-)
+import "time"
 
-// User 用户模型
+// User 用户表
 type User struct {
 	ID          uint       `gorm:"primarykey" json:"id"`
 	OpenID      string     `gorm:"column:openid;type:varchar(64);not null;unique;index" json:"openid"`
@@ -20,26 +18,6 @@ type User struct {
 	UpdatedAt   time.Time  `gorm:"column:updated_at" json:"updated_at"`
 }
 
-// TableName 指定表名
 func (User) TableName() string {
 	return "users"
-}
-
-// UserLoginRequest 登录请求
-type UserLoginRequest struct {
-	Code string `json:"code" binding:"required"` // 微信登录code
-}
-
-// UserLoginResponse 登录响应
-type UserLoginResponse struct {
-	Token    string `json:"token"`
-	UserInfo *User  `json:"user_info"`
-}
-
-// UserProfileRequest 更新用户信息请求
-type UserProfileRequest struct {
-	Nickname string `json:"nickname"`
-	Avatar   string `json:"avatar"`
-	Gender   int8   `json:"gender"`
-	Phone    string `json:"phone"`
 }

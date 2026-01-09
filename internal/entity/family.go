@@ -1,4 +1,4 @@
-package model
+package entity
 
 import "time"
 
@@ -13,7 +13,6 @@ type Family struct {
 	UpdatedAt   time.Time `gorm:"column:updated_at" json:"updated_at"`
 }
 
-// TableName 指定表名
 func (Family) TableName() string {
 	return "families"
 }

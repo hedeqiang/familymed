@@ -1,9 +1,10 @@
 package handler
 
 import (
+	"github.com/hedeqiang/familymed/internal/dto/request"
+
 	"github.com/gin-gonic/gin"
 	"github.com/hedeqiang/familymed/internal/config"
-	"github.com/hedeqiang/familymed/internal/model"
 	"github.com/hedeqiang/familymed/internal/service"
 	"github.com/hedeqiang/familymed/pkg/response"
 	"github.com/silenceper/wechat/v2"
@@ -33,11 +34,11 @@ func NewAuthHandler() *AuthHandler {
 // @Tags 认证
 // @Accept json
 // @Produce json
-// @Param req body model.UserLoginRequest true "登录请求"
-// @Success 200 {object} response.Response{data=model.UserLoginResponse}
+// @Param req body request.UserLoginRequest true "登录请求"
+// @Success 200 {object} response.Response{data=dto.UserLoginResponse}
 // @Router /api/v1/auth/login [post]
 func (h *AuthHandler) Login(c *gin.Context) {
-	var req model.UserLoginRequest
+	var req request.UserLoginRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		response.Error(c, response.CodeInvalidParams)
 		return
@@ -100,7 +101,7 @@ func (h *AuthHandler) GetProfile(c *gin.Context) {
 // @Tags 用户
 // @Accept json
 // @Produce json
-// @Param req body model.UserProfileRequest true "用户信息"
+// @Param req body request.UserProfileRequest true "用户信息"
 // @Success 200 {object} response.Response
 // @Router /api/v1/user/profile [put]
 // @Security Bearer
@@ -111,7 +112,7 @@ func (h *AuthHandler) UpdateProfile(c *gin.Context) {
 		return
 	}
 
-	var req model.UserProfileRequest
+	var req request.UserProfileRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		response.Error(c, response.CodeInvalidParams)
 		return
