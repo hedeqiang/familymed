@@ -12,7 +12,10 @@
       "Bash(go install:*)",
       "Bash(swag init:*)",
       "Bash(curl:*)",
-      "Bash(pkill:*)"
+      "Bash(pkill:*)",
+      "Skill(frontend-design)",
+      "Skill(frontend-design:*)",
+      "Bash(xargs ls:*)"
     ]
   }
 }

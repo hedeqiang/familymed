@@ -1,0 +1,83 @@
+<!--pages/mine/mine.wxml-->
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card" bindtap="handleEditProfile">
+    <view class="avatar-container">
+      <image class="avatar" src="{{userInfo.avatar || '/images/placeholders/avatar.png'}}" mode="aspectFill"></image>
+      <view class="edit-badge">✎</view>
+    </view>
+    <view class="user-info">
+      <view class="nickname">{{userInfo.nickname || '点击登录'}}</view>
+      <view class="user-id" wx:if="{{userInfo.id}}">ID: {{userInfo.id}}</view>
+      <view class="login-tip" wx:else>登录后同步数据，通过家庭共享</view>
+    </view>
+    <view class="arrow-right">›</view>
+  </view>
+
+  <!-- 数据概览 -->
+  <view class="stats-grid">
+    <view class="stat-item">
+      <view class="stat-num">{{stats.medicineCount || 0}}</view>
+      <view class="stat-label">我��药品</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-num warning">{{stats.expiringCount || 0}}</view>
+      <view class="stat-label">即将过期</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-num">{{stats.familyCount || 0}}</view>
+      <view class="stat-label">家庭成员</view>
+    </view>
+  </view>
+
+  <!-- 菜单列表 -->
+  <view class="menu-list">
+    <!-- 家庭管理 -->
+    <view class="menu-group">
+      <view class="menu-item" bindtap="navigateTo" data-url="/pages/family/list/list">
+        <view class="menu-icon bg-blue">👨‍👩‍👧‍👦</view>
+        <view class="menu-text">我的家庭</view>
+        <view class="menu-arrow">›</view>
+      </view>
+      <view class="menu-item" bindtap="navigateTo" data-url="/pages/health/index/index">
+        <view class="menu-icon bg-red">📈</view>
+        <view class="menu-text">健康档案</view>
+        <view class="menu-arrow">›</view>
+      </view>
+      <view class="menu-item" bindtap="navigateTo" data-url="/pages/location/list/list">
+        <view class="menu-icon bg-green">📍</view>
+        <view class="menu-text">位置管理</view>
+        <view class="menu-arrow">›</view>
+      </view>
+    </view>
+
+    <!-- 通用设置 -->
+    <view class="menu-group">
+      <view class="menu-item" bindtap="navigateTo" data-url="/pages/settings/reminder/reminder">
+        <view class="menu-icon bg-orange">⏰</view>
+        <view class="menu-text">提醒设置</view>
+        <view class="menu-arrow">›</view>
+      </view>
+      <view class="menu-item">
+        <view class="menu-icon bg-purple">🌓</view>
+        <view class="menu-text">深色模式</view>
+        <switch color="#10B981" checked="{{isDarkMode}}" bindchange="toggleDarkMode" />
+      </view>
+    </view>
+
+    <!-- 其他 -->
+    <view class="menu-group">
+      <view class="menu-item">
+        <view class="menu-icon bg-gray">ℹ️</view>
+        <view class="menu-text">关于我们</view>
+        <view class="menu-arrow">›</view>
+      </view>
+      <view class="menu-item" bindtap="handleLogout" wx:if="{{userInfo.id}}">
+        <view class="menu-icon bg-red">🚪</view>
+        <view class="menu-text text-red">退出登录</view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="version-info">当前版本 v1.0.0</view>
+</view>

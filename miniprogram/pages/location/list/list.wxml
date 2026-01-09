@@ -1,0 +1,39 @@
+<!--pages/location/list/list.wxml-->
+<view class="container">
+  <!-- 统计信息 -->
+  <view class="stats-header">
+    <view class="stats-text">
+      共 <text class="highlight">{{locations.length}}</text> 个药箱/位置
+    </view>
+    <view class="add-btn-small" bindtap="handleAdd">
+      <text class="plus">+</text> 新建
+    </view>
+  </view>
+
+  <!-- 位置列表 -->
+  <view class="location-grid">
+    <view 
+      class="location-card" 
+      wx:for="{{locations}}" 
+      wx:key="id"
+      bindtap="handleEdit"
+      data-id="{{item.id}}"
+    >
+      <view class="card-icon {{item.colorClass}}">{{item.icon || '📦'}}</view>
+      <view class="card-content">
+        <view class="location-name">{{item.name}}</view>
+        <view class="location-desc" wx:if="{{item.description}}">{{item.description}}</view>
+        <view class="location-meta">
+          <text>{{item.medicineCount}} 种药品</text>
+        </view>
+      </view>
+      <view class="card-arrow">›</view>
+    </view>
+    
+    <!-- 添加卡片 -->
+    <view class="location-card add-card" bindtap="handleAdd">
+      <view class="add-icon-circle">+</view>
+      <view class="add-text">添加新位置</view>
+    </view>
+  </view>
+</view>

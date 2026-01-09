@@ -1,0 +1,64 @@
+<!--pages/reminder/index/index.wxml-->
+<view class="container">
+  <!-- 日历条 -->
+  <view class="calendar-strip">
+    <view class="calendar-item {{item.isToday ? 'active' : ''}}" wx:for="{{calendar}}" wx:key="date">
+      <view class="week">{{item.week}}</view>
+      <view class="day">{{item.day}}</view>
+    </view>
+  </view>
+
+  <!-- 今日概览 -->
+  <view class="summary-card">
+    <view class="summary-text">
+      <view class="title">今日待服</view>
+      <view class="subtitle">已完成 {{completedCount}}/{{totalCount}}</view>
+    </view>
+    <view class="progress-ring">
+      <text>{{percentage}}%</text>
+    </view>
+  </view>
+
+  <!-- 提醒列表 -->
+  <view class="timeline">
+    <view class="timeline-item" wx:for="{{reminders}}" wx:key="id">
+      <view class="time-col">
+        <view class="time">{{item.time}}</view>
+        <view class="line"></view>
+      </view>
+      
+      <view class="content-col">
+        <view class="reminder-card {{item.status === 'done' ? 'done' : ''}}" bindtap="toggleStatus" data-id="{{item.id}}">
+          <view class="card-header">
+            <view class="medicine-name">{{item.medicineName}}</view>
+            <view class="status-icon">
+              <text wx:if="{{item.status === 'done'}}">✅</text>
+              <text wx:else class="circle"></text>
+            </view>
+          </view>
+          
+          <view class="card-body">
+            <view class="detail">
+              <text class="user">{{item.userName}}</text>
+              <text class="divider">|</text>
+              <text class="dosage">{{item.dosage}}</text>
+              <text class="divider">|</text>
+              <text class="condition">{{item.condition}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{reminders.length === 0}}">
+      <view class="empty-icon">☕️</view>
+      <view class="empty-text">今天没有待服药物，好好休息</view>
+    </view>
+  </view>
+
+  <!-- 添加按钮 -->
+  <view class="fab-btn" bindtap="goToAdd">
+    <text class="plus">+</text>
+  </view>
+</view>

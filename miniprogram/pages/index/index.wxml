@@ -1,0 +1,126 @@
+<!--pages/index/index.wxml-->
+<view class="index-container">
+  <!-- 顶部用户信息 -->
+  <view class="header-section">
+    <view class="user-info">
+      <image class="avatar" src="{{userInfo.avatar || '/images/placeholders/avatar.png'}}" mode="aspectFill"></image>
+      <view class="user-text">
+        <view class="greeting">你好，{{userInfo.nickname || '用户'}}</view>
+        <view class="subtitle">欢迎使用家庭药箱管家</view>
+      </view>
+    </view>
+    <view class="search-btn" bindtap="handleSearch">
+      <text class="iconfont">🔍</text>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-actions">
+    <view class="action-card gradient-1" bindtap="handleCameraAdd">
+      <view class="action-icon">📸</view>
+      <view class="action-text">拍照识别</view>
+    </view>
+    <view class="action-card gradient-2" bindtap="handleScanAdd">
+      <view class="action-icon">🔍</view>
+      <view class="action-text">扫码添加</view>
+    </view>
+    <view class="action-card gradient-3" bindtap="handleAIChat">
+      <view class="action-icon">🤖</view>
+      <view class="action-text">AI助手</view>
+    </view>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-section">
+    <view class="stats-card">
+      <view class="stat-item">
+        <view class="stat-value">{{stats.total}}</view>
+        <view class="stat-label">药品总数</view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item warning">
+        <view class="stat-value">{{stats.expiring}}</view>
+        <view class="stat-label">即将过期</view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item error">
+        <view class="stat-value">{{stats.expired}}</view>
+        <view class="stat-label">已过期</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 过期预警 -->
+  <view class="section" wx:if="{{expiringMedicines.length > 0}}">
+    <view class="section-header">
+      <view class="section-title">
+        <text class="icon">⚠️</text>
+        <text>即将过期</text>
+      </view>
+      <view class="section-more" bindtap="handleViewExpiring">
+        查看全部
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <view class="medicine-list">
+      <view
+        class="medicine-item warning-item"
+        wx:for="{{expiringMedicines}}"
+        wx:key="id"
+        bindtap="handleMedicineDetail"
+        data-id="{{item.id}}"
+      >
+        <view class="medicine-icon">💊</view>
+        <view class="medicine-info">
+          <view class="medicine-name">{{item.name}}</view>
+          <view class="medicine-meta">
+            <text>{{item.spec}}</text>
+            <text class="dot">·</text>
+            <text>剩余{{item.quantity}}{{item.unit}}</text>
+          </view>
+        </view>
+        <view class="medicine-warning">
+          <text class="warning-text">{{item.days_to_expire}}天后过期</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近添加 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title">
+        <text class="icon">🆕</text>
+        <text>最近添加</text>
+      </view>
+    </view>
+
+    <view class="medicine-list" wx:if="{{recentMedicines.length > 0}}">
+      <view
+        class="medicine-item"
+        wx:for="{{recentMedicines}}"
+        wx:key="id"
+        bindtap="handleMedicineDetail"
+        data-id="{{item.id}}"
+      >
+        <view class="medicine-icon">💊</view>
+        <view class="medicine-info">
+          <view class="medicine-name">{{item.name}}</view>
+          <view class="medicine-meta">
+            <text>{{item.spec}}</text>
+            <text class="dot">·</text>
+            <text>{{item.location_name || '未设置位置'}}</text>
+          </view>
+        </view>
+        <view class="medicine-arrow">›</view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:else>
+      <view class="empty-icon">📦</view>
+      <view class="empty-text">还没有添加药品</view>
+      <view class="empty-btn" bindtap="handleCameraAdd">立即添加</view>
+    </view>
+  </view>
+</view>

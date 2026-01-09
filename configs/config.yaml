@@ -25,8 +25,8 @@ jwt:
 
 wechat:
   mini_program:
-    app_id: ""
-    app_secret: ""
+    app_id: "wxd93355fd5611461f"
+    app_secret: "93906f32946af880a9ff1a5c549d0d4d"
 
 oss:
   provider: aliyun  # aliyun/qiniu

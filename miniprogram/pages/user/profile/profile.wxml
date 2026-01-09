@@ -1,0 +1,18 @@
+<!--pages/user/profile/profile.wxml-->
+<view class="container">
+  <view class="profile-card">
+    <button class="avatar-wrapper" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+      <image class="avatar" src="{{avatarUrl || '/images/placeholders/avatar.png'}}" mode="aspectFill"></image>
+      <view class="camera-icon">📷</view>
+    </button>
+    
+    <view class="form-item">
+      <view class="label">昵称</view>
+      <input type="nickname" class="input" placeholder="请输入昵称" value="{{nickname}}" bindchange="onNicknameChange"/>
+    </view>
+  </view>
+
+  <view class="btn-group">
+    <button class="save-btn" bindtap="handleSave">保存修改</button>
+  </view>
+</view>

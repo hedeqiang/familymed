@@ -1,0 +1,62 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/reminder/index/index",
+    "pages/medicine/list/list",
+    "pages/medicine/add/add",
+    "pages/medicine/detail/detail",
+    "pages/medicine/recognize/recognize",
+    "pages/medicine/edit/edit",
+    "pages/location/list/list",
+    "pages/location/edit/edit",
+    "pages/family/list/list",
+    "pages/settings/reminder/reminder",
+    "pages/reminder/add/add",
+    "pages/ai/chat/chat",
+    "pages/health/index/index",
+    "pages/user/profile/profile",
+    "pages/mine/mine"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#2E7D32",
+    "navigationBarTitleText": "家庭药箱管家",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F5F5F5",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#2E7D32",
+    "borderStyle": "white",
+    "backgroundColor": "#FFFFFF",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/medicine/list/list",
+        "text": "药箱"
+      },
+      {
+        "pagePath": "pages/reminder/index/index",
+        "text": "提醒"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于查找附近的药品回收点"
+    }
+  },
+  "usingComponents": {},
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

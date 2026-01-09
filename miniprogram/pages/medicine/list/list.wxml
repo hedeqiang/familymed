@@ -1,0 +1,116 @@
+<!--pages/medicine/list/list.wxml-->
+<view class="container page-bg">
+  <!-- 顶部搜索栏 -->
+  <view class="search-header">
+    <view class="search-bar">
+      <text class="search-icon">🔍</text>
+      <input 
+        class="search-input" 
+        placeholder="搜索药品名称/适应症" 
+        placeholder-class="placeholder"
+        bindinput="onSearchInput"
+        value="{{searchKey}}"
+      />
+      <view class="clear-icon" wx:if="{{searchKey}}" bindtap="clearSearch">✕</view>
+    </view>
+    <view class="scan-btn" bindtap="handleScan">
+      <text class="scan-icon">📷</text>
+    </view>
+  </view>
+
+  <!-- 筛选 Tabs -->
+  <scroll-view class="filter-tabs" scroll-x enable-flex>
+    <view 
+      class="tab-item {{currentTab === 'all' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="all"
+    >全部</view>
+    <view 
+      class="tab-item {{currentTab === 'expiring' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="expiring"
+    >即将过期</view>
+    <view 
+      class="tab-item {{currentTab === 'expired' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="expired"
+    >已过期</view>
+    <view 
+      class="tab-item {{currentTab === 'low_stock' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="low_stock"
+    >缺货中</view>
+  </scroll-view>
+
+  <!-- 药品列表 -->
+  <view class="medicine-list" wx:if="{{medicines.length > 0}}">
+    <view 
+      class="medicine-card" 
+      wx:for="{{medicines}}" 
+      wx:key="id"
+      bindtap="goToDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="card-left">
+        <view class="medicine-thumb">
+          <image wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill" />
+          <view wx:else class="thumb-placeholder">💊</view>
+        </view>
+      </view>
+      
+      <view class="card-right">
+        <view class="header-row">
+          <text class="medicine-name">{{item.name}}</text>
+          <view class="tag-list">
+             <text class="tag tag-expiring" wx:if="{{item.isExpiring}}">即将过期</text>
+             <text class="tag tag-expired" wx:if="{{item.isExpired}}">已过期</text>
+          </view>
+        </view>
+        
+        <view class="info-row">
+          <text class="spec">{{item.specification}}</text>
+        </view>
+        
+        <view class="meta-row">
+          <view class="location-badge">
+            <text class="icon">📍</text>
+            <text>{{item.location}}</text>
+          </view>
+          <view class="stock-badge {{item.quantity <= 2 ? 'warning' : ''}}">
+            <text>库存: {{item.quantity}} {{item.unit}}</text>
+          </view>
+        </view>
+
+        <view class="expiry-row">
+           <text class="label">有效期至: </text>
+           <text class="date {{item.isExpiring || item.isExpired ? 'text-red' : ''}}">{{item.expiryDate}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 加载更多 Loading -->
+    <view class="loading-more" wx:if="{{hasMore}}">
+      <view class="spinner"></view>
+      <text>加载中...</text>
+    </view>
+    
+    <view class="no-more" wx:if="{{!hasMore && medicines.length > 0}}">
+      <text>没有更多药品了</text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <view class="empty-image">📦</view>
+    <view class="empty-title">暂无药品</view>
+    <view class="empty-desc">您的药箱还是空的，快去添加吧</view>
+    <button class="add-btn" bindtap="goToAdd">
+      <text>+ 添加药品</text>
+    </button>
+  </view>
+
+  <!-- 悬浮添加按钮 (列表有内容时显示) -->
+  <view class="fab-btn" bindtap="goToAdd" wx:if="{{medicines.length > 0}}">
+    <text class="plus">+</text>
+  </view>
+</view>

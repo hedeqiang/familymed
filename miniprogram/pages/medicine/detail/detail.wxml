@@ -1,0 +1,105 @@
+<!--pages/medicine/detail/detail.wxml-->
+<view class="container">
+  <!-- 顶部图片区 -->
+  <view class="hero-section">
+    <image 
+      class="medicine-image" 
+      src="{{medicine.image || '/images/placeholders/medicine-detail.png'}}" 
+      mode="aspectFit"
+    ></image>
+    <view class="status-badge {{medicine.isExpired ? 'expired' : (medicine.isExpiring ? 'expiring' : 'normal')}}">
+      {{medicine.statusText}}
+    </view>
+  </view>
+
+  <!-- 主要信息卡片 -->
+  <view class="info-card main-card">
+    <view class="header-row">
+      <view class="medicine-name">{{medicine.name}}</view>
+      <view class="share-btn">
+        <text class="icon">📤</text>
+      </view>
+    </view>
+    <view class="medicine-common-name">{{medicine.commonName}}</view>
+    
+    <view class="tags-row">
+      <view class="tag prescription" wx:if="{{medicine.isPrescription}}">处方药</view>
+      <view class="tag otc" wx:else>OTC</view>
+      <view class="tag type">{{medicine.type}}</view>
+    </view>
+  </view>
+
+  <!-- 库存信息 -->
+  <view class="section-title">库存信息</view>
+  <view class="info-card stock-card">
+    <view class="info-row">
+      <view class="info-label">存放位置</view>
+      <view class="info-value location-value">
+        <text class="icon">📍</text>
+        {{medicine.location}}
+      </view>
+    </view>
+    <view class="divider"></view>
+    <view class="info-row">
+      <view class="info-label">剩余数量</view>
+      <view class="info-value stock-value">{{medicine.quantity}} {{medicine.unit}}</view>
+    </view>
+    <view class="divider"></view>
+    <view class="info-row">
+      <view class="info-label">有效期至</view>
+      <view class="info-value {{medicine.isExpiring || medicine.isExpired ? 'text-red' : ''}}">
+        {{medicine.expiryDate}}
+        <text class="days-left" wx:if="{{medicine.daysLeft > 0}}">(剩{{medicine.daysLeft}}天)</text>
+        <text class="days-left" wx:else>(已过期)</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 详细信息 -->
+  <view class="section-title">详细信息</view>
+  <view class="info-card detail-card">
+    <view class="detail-item">
+      <view class="detail-label">规格</view>
+      <view class="detail-content">{{medicine.specification}}</view>
+    </view>
+    <view class="detail-item">
+      <view class="detail-label">生产厂家</view>
+      <view class="detail-content">{{medicine.manufacturer}}</view>
+    </view>
+    <view class="detail-item">
+      <view class="detail-label">批准文号</view>
+      <view class="detail-content">{{medicine.approvalNumber}}</view>
+    </view>
+    <view class="detail-item">
+      <view class="detail-label">用法用量</view>
+      <view class="detail-content">{{medicine.usage}}</view>
+    </view>
+    <view class="detail-item">
+      <view class="detail-label">适应症</view>
+      <view class="detail-content">{{medicine.indications}}</view>
+    </view>
+    <view class="detail-item" wx:if="{{medicine.notes}}">
+      <view class="detail-label">备注</view>
+      <view class="detail-content">{{medicine.notes}}</view>
+    </view>
+  </view>
+
+  <!-- 底部占位 -->
+  <view class="bottom-spacer"></view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar safe-area-bottom">
+    <view class="action-btn secondary" bindtap="handleEdit">
+      <text class="icon">✎</text>
+      <text>编辑</text>
+    </view>
+    <view class="action-btn secondary" bindtap="handleUse">
+      <text class="icon">💊</text>
+      <text>服药</text>
+    </view>
+    <view class="action-btn primary delete" bindtap="handleDelete">
+      <text class="icon">🗑</text>
+      <text>删除</text>
+    </view>
+  </view>
+</view>

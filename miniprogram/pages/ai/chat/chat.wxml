@@ -1,0 +1,58 @@
+<!--pages/ai/chat/chat.wxml-->
+<view class="container">
+  <!-- 聊天内容区域 -->
+  <scroll-view 
+    class="chat-list" 
+    scroll-y 
+    scroll-into-view="{{toView}}"
+    scroll-with-animation
+  >
+    <view 
+      class="msg-item {{item.role === 'user' ? 'user' : 'ai'}}" 
+      wx:for="{{messages}}" 
+      wx:key="id" 
+      id="msg-{{index}}"
+    >
+      <!-- 头像 -->
+      <image 
+        class="avatar" 
+        src="{{item.role === 'user' ? (userInfo.avatar || '/images/placeholders/avatar.png') : '/images/icons/ai-avatar.png'}}" 
+        mode="aspectFill"
+      ></image>
+      
+      <!-- 消息气泡 -->
+      <view class="bubble">
+        <text class="content">{{item.content}}</text>
+      </view>
+    </view>
+
+    <!-- Loading 状态 -->
+    <view class="msg-item ai" wx:if="{{isTyping}}">
+      <image class="avatar" src="/images/icons/ai-avatar.png"></image>
+      <view class="bubble loading">
+        <view class="dot"></view>
+        <view class="dot"></view>
+        <view class="dot"></view>
+      </view>
+    </view>
+    
+    <view id="scroll-bottom" style="height: 32rpx;"></view>
+  </scroll-view>
+
+  <!-- 底部输入栏 -->
+  <view class="input-area safe-area-bottom">
+    <view class="input-wrapper">
+      <input 
+        class="input" 
+        placeholder="询问用药问题..." 
+        value="{{inputValue}}" 
+        bindinput="onInput"
+        bindconfirm="handleSend"
+        confirm-type="send"
+      />
+      <view class="send-btn {{inputValue ? 'active' : ''}}" bindtap="handleSend">
+        <text>➤</text>
+      </view>
+    </view>
+  </view>
+</view>

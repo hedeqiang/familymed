@@ -1,0 +1,48 @@
+<!--pages/family/list/list.wxml-->
+<view class="container">
+  <!-- 当前家庭信息 -->
+  <view class="current-family-card">
+    <view class="family-header">
+      <view class="family-name">{{currentFamily.name || '我的家庭'}}</view>
+      <view class="family-id">ID: {{currentFamily.id}}</view>
+    </view>
+    <view class="family-stats">
+      <view class="stat">
+        <text class="num">{{members.length}}</text>
+        <text class="label">成员</text>
+      </view>
+      <view class="stat">
+        <text class="num">{{medicineCount}}</text>
+        <text class="label">药品</text>
+      </view>
+    </view>
+    <view class="invite-btn" bindtap="handleInvite">
+      <text class="icon">＋</text> 邀请成员
+    </view>
+  </view>
+
+  <!-- 成员列表 -->
+  <view class="section-title">家庭成员</view>
+  <view class="member-list">
+    <view class="member-item" wx:for="{{members}}" wx:key="id">
+      <image class="member-avatar" src="{{item.avatar || '/images/placeholders/avatar.png'}}" mode="aspectFill"></image>
+      <view class="member-info">
+        <view class="member-name">
+          {{item.nickname}}
+          <text class="tag-owner" wx:if="{{item.role === 'owner'}}">户主</text>
+          <text class="tag-admin" wx:if="{{item.role === 'admin'}}">管理员</text>
+        </view>
+        <view class="member-role">{{item.relation || '成员'}}</view>
+      </view>
+      <view class="member-action" bindtap="handleMemberAction" data-id="{{item.id}}" wx:if="{{isOwner}}">
+        <text class="more-icon">···</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 底部操作 -->
+  <view class="footer-actions safe-area-bottom">
+    <button class="btn-create" bindtap="handleCreateFamily">创建新家庭</button>
+    <button class="btn-switch" bindtap="handleSwitchFamily">切换家庭</button>
+  </view>
+</view>

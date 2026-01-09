@@ -1,0 +1,64 @@
+<!--pages/health/index/index.wxml-->
+<view class="container">
+  <!-- 成员切换 -->
+  <scroll-view class="member-scroll" scroll-x enable-flex>
+    <view 
+      class="member-chip {{currentMember === item.id ? 'active' : ''}}" 
+      wx:for="{{members}}" 
+      wx:key="id"
+      bindtap="switchMember"
+      data-id="{{item.id}}"
+    >
+      <image class="chip-avatar" src="{{item.avatar || '/images/placeholders/avatar.png'}}" mode="aspectFill"></image>
+      <text class="chip-name">{{item.name}}</text>
+    </view>
+    <view class="member-chip add">
+      <text>+</text>
+    </view>
+  </scroll-view>
+
+  <!-- 健康卡片 -->
+  <view class="dashboard">
+    <view class="health-card bp">
+      <view class="card-title">
+        <text class="icon">❤️</text> 血压
+        <text class="time">今天 08:00</text>
+      </view>
+      <view class="card-value">
+        <text class="big">128</text> / <text class="big">85</text>
+        <text class="unit">mmHg</text>
+      </view>
+      <view class="card-status normal">正常</view>
+    </view>
+
+    <view class="health-card sugar">
+      <view class="card-title">
+        <text class="icon">🩸</text> 血糖
+        <text class="time">昨天 空腹</text>
+      </view>
+      <view class="card-value">
+        <text class="big">5.8</text>
+        <text class="unit">mmol/L</text>
+      </view>
+      <view class="card-status warning">偏高</view>
+    </view>
+  </view>
+
+  <!-- 记录列表 -->
+  <view class="section-title">最近记录</view>
+  <view class="record-list">
+    <view class="record-item" wx:for="{{records}}" wx:key="id">
+      <view class="record-icon {{item.type}}">{{item.icon}}</view>
+      <view class="record-content">
+        <view class="record-type">{{item.label}}</view>
+        <view class="record-time">{{item.time}}</view>
+      </view>
+      <view class="record-value">{{item.value}}</view>
+    </view>
+  </view>
+
+  <!-- 添加按钮 -->
+  <view class="fab-btn" bindtap="addRecord">
+    <text class="plus">+</text>
+  </view>
+</view>

@@ -1,0 +1,41 @@
+<!--pages/medicine/recognize/recognize.wxml-->
+<view class="container">
+  <camera 
+    device-position="back" 
+    flash="off" 
+    binderror="error" 
+    class="camera"
+  >
+    <cover-view class="controls">
+      <!-- 顶部提示 -->
+      <cover-view class="header-tip">
+        请将药盒正面或条形码对准取景框
+      </cover-view>
+
+      <!-- 扫描框 -->
+      <cover-view class="scan-area">
+        <cover-view class="corner tl"></cover-view>
+        <cover-view class="corner tr"></cover-view>
+        <cover-view class="corner bl"></cover-view>
+        <cover-view class="corner br"></cover-view>
+        <cover-view class="scan-line"></cover-view>
+      </cover-view>
+
+      <!-- 底部操作栏 -->
+      <cover-view class="bottom-bar">
+        <cover-view class="btn-album" bindtap="handleAlbum">
+          <cover-image class="icon-img" src="/images/icons/album.png"></cover-image>
+          <cover-view class="btn-text">相册</cover-view>
+        </cover-view>
+
+        <cover-view class="btn-capture-wrapper" bindtap="takePhoto">
+          <cover-view class="btn-capture"></cover-view>
+        </cover-view>
+
+        <cover-view class="btn-close" bindtap="handleClose">
+          <cover-view class="btn-text">取消</cover-view>
+        </cover-view>
+      </cover-view>
+    </cover-view>
+  </camera>
+</view>

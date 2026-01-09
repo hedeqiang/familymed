@@ -1,0 +1,121 @@
+/* pages/ai/chat/chat.wxss */
+page {
+  background-color: #F5F5F5;
+}
+
+.container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 聊天列表 */
+.chat-list {
+  flex: 1;
+  padding: 32rpx;
+  box-sizing: border-box;
+}
+
+.msg-item {
+  display: flex;
+  margin-bottom: 32rpx;
+  gap: 24rpx;
+}
+
+.msg-item.user {
+  flex-direction: row-reverse;
+}
+
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background-color: #fff;
+  flex-shrink: 0;
+}
+
+.bubble {
+  max-width: 60%;
+  padding: 24rpx 32rpx;
+  border-radius: 24rpx;
+  font-size: 30rpx;
+  line-height: 1.5;
+  position: relative;
+  word-break: break-all;
+}
+
+.msg-item.ai .bubble {
+  background-color: #FFFFFF;
+  color: #333333;
+  border-top-left-radius: 4rpx;
+}
+
+.msg-item.user .bubble {
+  background-color: var(--primary-500);
+  color: #FFFFFF;
+  border-top-right-radius: 4rpx;
+}
+
+/* Loading Animation */
+.loading {
+  display: flex;
+  gap: 8rpx;
+  padding: 32rpx;
+  align-items: center;
+}
+
+.dot {
+  width: 12rpx;
+  height: 12rpx;
+  background-color: #999;
+  border-radius: 50%;
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.dot:nth-child(1) { animation-delay: -0.32s; }
+.dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+/* 输入区域 */
+.input-area {
+  background-color: #FFFFFF;
+  padding: 24rpx 32rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.input-wrapper {
+  background-color: #F5F5F5;
+  border-radius: 40rpx;
+  padding: 16rpx 24rpx;
+  display: flex;
+  align-items: center;
+}
+
+.input {
+  flex: 1;
+  font-size: 30rpx;
+  color: #333;
+  height: 48rpx;
+}
+
+.send-btn {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background-color: #CCCCCC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 32rpx;
+  transition: all 0.3s;
+}
+
+.send-btn.active {
+  background-color: var(--primary-500);
+}

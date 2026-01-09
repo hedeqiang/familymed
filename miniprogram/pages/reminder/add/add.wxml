@@ -1,0 +1,110 @@
+<!--pages/reminder/add/add.wxml-->
+<view class="container">
+  <form bindsubmit="handleSubmit">
+    <!-- 药品选择 -->
+    <view class="section-title">提醒对象</view>
+    <view class="form-card">
+      <view class="form-item" bindtap="selectMedicine">
+        <view class="label required">选择药品</view>
+        <view class="value-display {{medicineName ? '' : 'placeholder'}}">
+          {{medicineName || '请选择药品'}}
+        </view>
+        <text class="arrow">›</text>
+      </view>
+
+      <view class="divider"></view>
+
+      <view class="form-item">
+        <view class="label required">服用人</view>
+        <picker bindchange="handleUserChange" value="{{userIndex}}" range="{{users}}" range-key="name">
+          <view class="picker {{userIndex !== null ? '' : 'placeholder'}}">
+            {{userIndex !== null ? users[userIndex].name : '请选择服用人'}}
+          </view>
+        </picker>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 提醒设置 -->
+    <view class="section-title">提醒设置</view>
+    <view class="form-card">
+      <view class="form-item">
+        <view class="label required">提醒频率</view>
+        <picker bindchange="handleFreqChange" value="{{freqIndex}}" range="{{frequencies}}">
+          <view class="picker">
+            {{frequencies[freqIndex]}}
+          </view>
+        </picker>
+        <text class="arrow">›</text>
+      </view>
+      
+      <view class="divider"></view>
+
+      <!-- 时间列表 -->
+      <view class="time-list">
+        <view class="time-item" wx:for="{{times}}" wx:key="*this" bindtap="editTime" data-index="{{index}}">
+          <view class="time-value">{{item}}</view>
+          <view class="delete-icon" catchtap="removeTime" data-index="{{index}}">✕</view>
+        </view>
+        <view class="add-time-btn" bindtap="addTime">
+          <text class="plus">+</text> 添加时间
+        </view>
+      </view>
+    </view>
+
+    <!-- 用量设置 -->
+    <view class="section-title">服用详情</view>
+    <view class="form-card">
+      <view class="form-item">
+        <view class="label required">每次用量</view>
+        <view class="input-row">
+          <input class="input-short" type="digit" placeholder="1" name="amount" value="1"/>
+          <picker class="unit-picker" bindchange="handleUnitChange" value="{{unitIndex}}" range="{{units}}">
+            <view class="unit-text">{{units[unitIndex]}} ▼</view>
+          </picker>
+        </view>
+      </view>
+
+      <view class="divider"></view>
+
+      <view class="form-item">
+        <view class="label">服用方式</view>
+        <view class="tags-row">
+          <view 
+            class="check-tag {{condition === item ? 'active' : ''}}" 
+            wx:for="{{conditions}}" 
+            wx:key="*this"
+            bindtap="selectCondition"
+            data-value="{{item}}"
+          >
+            {{item}}
+          </view>
+        </view>
+      </view>
+      
+      <view class="divider"></view>
+      
+      <view class="form-item">
+        <view class="label">关联家人</view>
+        <view class="switch-row">
+          <text class="desc">同时通知家人关注</text>
+          <switch color="#10B981" name="notifyFamily" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部按钮 -->
+    <view class="bottom-bar safe-area-bottom">
+      <button class="submit-btn" form-type="submit">保存提醒</button>
+    </view>
+  </form>
+  
+  <!-- 时间选择器隐藏域 (Mock) -->
+  <picker 
+    mode="time" 
+    value="{{tempTime}}" 
+    bindchange="onTimePicked" 
+    id="timePicker" 
+    class="hidden-picker"
+  />
+</view>

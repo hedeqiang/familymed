@@ -1,0 +1,273 @@
+/**
+ * 家庭药箱管家 - 设计系统变量 v2.0
+ * 现代化设计风格：治愈绿主题 + 新拟态 + 玻璃态
+ * 更新日期: 2026-01-09
+ */
+
+page {
+  /* ==================== 色彩系统 ==================== */
+  
+  /* Primary - 治愈绿 */
+  --primary-50: #ECFDF5;
+  --primary-100: #D1FAE5;
+  --primary-200: #A7F3D0;
+  --primary-300: #6EE7B7;
+  --primary-400: #34D399;
+  --primary-500: #10B981;
+  --primary-600: #059669;
+  --primary-700: #047857;
+  --primary-800: #065F46;
+  --primary-900: #064E3B;
+
+  /* Orange - 温暖橙 (警告/提醒) */
+  --orange-50: #FFFBEB;
+  --orange-100: #FEF3C7;
+  --orange-200: #FDE68A;
+  --orange-300: #FCD34D;
+  --orange-400: #FBBF24;
+  --orange-500: #F59E0B;
+  --orange-600: #D97706;
+  --orange-700: #B45309;
+  --orange-800: #92400E;
+  --orange-900: #78350F;
+
+  /* Blue - 守护蓝 (信息/链接) */
+  --blue-50: #EFF6FF;
+  --blue-100: #DBEAFE;
+  --blue-200: #BFDBFE;
+  --blue-300: #93C5FD;
+  --blue-400: #60A5FA;
+  --blue-500: #3B82F6;
+  --blue-600: #2563EB;
+  --blue-700: #1D4ED8;
+  --blue-800: #1E40AF;
+  --blue-900: #1E3A8A;
+
+  /* Red - 警示红 (错误/过期) */
+  --red-50: #FEF2F2;
+  --red-100: #FEE2E2;
+  --red-200: #FECACA;
+  --red-300: #FCA5A5;
+  --red-400: #F87171;
+  --red-500: #EF4444;
+  --red-600: #DC2626;
+  --red-700: #B91C1C;
+  --red-800: #991B1B;
+  --red-900: #7F1D1D;
+
+  /* Purple - 特殊标记 */
+  --purple-50: #FAF5FF;
+  --purple-100: #F3E8FF;
+  --purple-500: #8B5CF6;
+  --purple-600: #7C3AED;
+  --purple-700: #6D28D9;
+
+  /* Gray - 暖灰 */
+  --gray-50: #FAFAFA;
+  --gray-100: #F5F5F4;
+  --gray-200: #E7E5E4;
+  --gray-300: #D6D3D1;
+  --gray-400: #A8A29E;
+  --gray-500: #78716C;
+  --gray-600: #57534E;
+  --gray-700: #44403C;
+  --gray-800: #292524;
+  --gray-900: #1C1917;
+
+  /* 语义色彩 */
+  --color-success: var(--primary-500);
+  --color-warning: var(--orange-500);
+  --color-error: var(--red-500);
+  --color-info: var(--blue-500);
+
+  /* 背景色 */
+  --bg-page: var(--gray-50);
+  --bg-card: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-input: var(--gray-100);
+  --bg-mask: rgba(0, 0, 0, 0.5);
+
+  /* 文字色 */
+  --text-primary: var(--gray-800);
+  --text-secondary: var(--gray-500);
+  --text-disabled: var(--gray-400);
+  --text-placeholder: var(--gray-400);
+  --text-inverse: #FFFFFF;
+
+  /* 边框色 */
+  --border-color: var(--gray-200);
+  --border-light: var(--gray-100);
+  --border-focus: var(--primary-500);
+
+  /* 渐变 */
+  --gradient-primary: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  --gradient-primary-light: linear-gradient(135deg, #34D399 0%, #10B981 100%);
+  --gradient-warm: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  --gradient-danger: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+  --gradient-fresh: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+  --gradient-soft: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+  --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+
+  /* ==================== 字体系统 ==================== */
+  
+  --font-family-base: -apple-system, BlinkMacSystemFont, "PingFang SC", 
+    "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --font-family-number: "DIN Alternate", "SF Pro Display", -apple-system, sans-serif;
+
+  /* 字号 */
+  --text-xs: 20rpx;
+  --text-sm: 24rpx;
+  --text-base: 28rpx;
+  --text-md: 32rpx;
+  --text-lg: 36rpx;
+  --text-xl: 40rpx;
+  --text-2xl: 48rpx;
+  --text-3xl: 60rpx;
+  --text-4xl: 72rpx;
+
+  /* 行高 */
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --leading-loose: 2;
+
+  /* 字重 */
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* ==================== 间距系统 ==================== */
+  
+  --space-0: 0;
+  --space-1: 8rpx;
+  --space-2: 16rpx;
+  --space-3: 24rpx;
+  --space-4: 32rpx;
+  --space-5: 40rpx;
+  --space-6: 48rpx;
+  --space-8: 64rpx;
+  --space-10: 80rpx;
+  --space-12: 96rpx;
+  --space-16: 128rpx;
+
+  /* 页面边距 */
+  --page-padding: 32rpx;
+
+  /* ==================== 圆角系统 ==================== */
+  
+  --radius-none: 0;
+  --radius-sm: 8rpx;
+  --radius-md: 12rpx;
+  --radius-base: 16rpx;
+  --radius-lg: 20rpx;
+  --radius-xl: 24rpx;
+  --radius-2xl: 32rpx;
+  --radius-full: 9999rpx;
+
+  /* ==================== 阴影系统 ==================== */
+  
+  --shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+  --shadow-xl: 0 12rpx 32rpx rgba(0, 0, 0, 0.12);
+  --shadow-primary: 0 8rpx 24rpx rgba(16, 185, 129, 0.25);
+  --shadow-warning: 0 8rpx 24rpx rgba(245, 158, 11, 0.25);
+  --shadow-danger: 0 8rpx 24rpx rgba(239, 68, 68, 0.25);
+
+  /* ==================== 动效系统 ==================== */
+  
+  /* 时长 */
+  --duration-instant: 100ms;
+  --duration-fast: 200ms;
+  --duration-normal: 300ms;
+  --duration-slow: 400ms;
+  --duration-slower: 500ms;
+
+  /* 缓动 */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  /* ==================== 图标尺寸 ==================== */
+  
+  --icon-xs: 32rpx;
+  --icon-sm: 40rpx;
+  --icon-base: 48rpx;
+  --icon-md: 56rpx;
+  --icon-lg: 64rpx;
+  --icon-xl: 80rpx;
+  --icon-2xl: 120rpx;
+
+  /* ==================== 组件尺寸 ==================== */
+  
+  /* 按钮高度 */
+  --btn-height-xs: 56rpx;
+  --btn-height-sm: 64rpx;
+  --btn-height-base: 80rpx;
+  --btn-height-lg: 96rpx;
+  --btn-height-xl: 112rpx;
+
+  /* 输入框高度 */
+  --input-height: 96rpx;
+  --input-height-sm: 80rpx;
+
+  /* 最小触摸区域 */
+  --touch-target-min: 88rpx;
+
+  /* 导航栏高度 */
+  --navbar-height: 88rpx;
+  
+  /* TabBar高度 */
+  --tabbar-height: 100rpx;
+
+  /* ==================== 兼容性变量 (Legacy) ==================== */
+  --primary-color: var(--primary-500);
+  --primary-light: var(--primary-400);
+  --primary-dark: var(--primary-700);
+  --warning-color: var(--orange-500);
+  --error-color: var(--red-500);
+  --info-color: var(--blue-500);
+  --bg-white: #FFFFFF;
+  --bg-gray: var(--gray-50);
+  --radius-md: var(--radius-base);
+  --spacing-md: var(--space-4);
+  --spacing-sm: var(--space-2);
+  --spacing-lg: var(--space-6);
+  --spacing-xs: var(--space-1);
+}
+
+/* ==================== 暗黑模式 ==================== */
+
+@media (prefers-color-scheme: dark) {
+  page {
+    /* 背景色 */
+    --bg-page: #121212;
+    --bg-card: #1E1E1E;
+    --bg-elevated: #2D2D2D;
+    --bg-input: #2A2A2A;
+    
+    /* 文字色 */
+    --text-primary: #E7E5E4;
+    --text-secondary: #A8A29E;
+    --text-disabled: #6B6B6B;
+    --text-placeholder: #6B6B6B;
+    
+    /* 边框色 */
+    --border-color: #333333;
+    --border-light: #2D2D2D;
+    
+    /* 主色调 (提亮) */
+    --primary-500: #34D399;
+    --primary-600: #10B981;
+    
+    /* 阴影 */
+    --shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4rpx 16rpx rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8rpx 24rpx rgba(0, 0, 0, 0.5);
+    --shadow-xl: 0 12rpx 32rpx rgba(0, 0, 0, 0.6);
+  }
+}

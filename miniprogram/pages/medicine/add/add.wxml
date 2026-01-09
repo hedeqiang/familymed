@@ -1,0 +1,175 @@
+<!--pages/medicine/add/add.wxml-->
+<view class="container">
+  <form bindsubmit="handleSubmit">
+    <!-- 基础信息 -->
+    <view class="section-title">基础信息</view>
+    <view class="form-card">
+      <view class="form-item">
+        <view class="label">条形码</view>
+        <view class="input-group">
+          <input 
+            class="input" 
+            name="barcode" 
+            placeholder="扫描或输入条形码" 
+            value="{{formData.barcode}}"
+          />
+          <view class="icon-btn" bindtap="handleScan">
+            <text class="icon">📷</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="divider"></view>
+
+      <view class="form-item">
+        <view class="label required">药品名称</view>
+        <input 
+          class="input" 
+          name="name" 
+          placeholder="请输入药品名称" 
+          value="{{formData.name}}"
+        />
+      </view>
+
+      <view class="divider"></view>
+      
+      <view class="form-item">
+        <view class="label">通用名称</view>
+        <input 
+          class="input" 
+          name="commonName" 
+          placeholder="请输入通用名称" 
+          value="{{formData.commonName}}"
+        />
+      </view>
+
+      <view class="divider"></view>
+
+      <view class="form-item">
+        <view class="label">规格</view>
+        <input 
+          class="input" 
+          name="specification" 
+          placeholder="如: 0.3g*24粒" 
+          value="{{formData.specification}}"
+        />
+      </view>
+      
+      <view class="divider"></view>
+
+      <view class="form-item">
+        <view class="label">药品类型</view>
+        <picker 
+          bindchange="handleTypeChange" 
+          value="{{typeIndex}}" 
+          range="{{types}}"
+        >
+          <view class="picker {{typeIndex !== null ? '' : 'placeholder'}}">
+            {{typeIndex !== null ? types[typeIndex] : '请选择类型'}}
+          </view>
+        </picker>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 库存信息 -->
+    <view class="section-title">库存管理</view>
+    <view class="form-card">
+      <view class="form-item">
+        <view class="label required">有效期</view>
+        <picker 
+          mode="date" 
+          value="{{formData.expiryDate}}" 
+          bindchange="handleDateChange"
+        >
+          <view class="picker {{formData.expiryDate ? '' : 'placeholder'}}">
+            {{formData.expiryDate || '请选择过期日期'}}
+          </view>
+        </picker>
+        <text class="arrow">›</text>
+      </view>
+
+      <view class="divider"></view>
+
+      <view class="form-item">
+        <view class="label required">存放位置</view>
+        <picker 
+          bindchange="handleLocationChange" 
+          value="{{locationIndex}}" 
+          range="{{locations}}" 
+          range-key="name"
+        >
+          <view class="picker {{locationIndex !== null ? '' : 'placeholder'}}">
+            {{locationIndex !== null ? locations[locationIndex].name : '请选择存放位置'}}
+          </view>
+        </picker>
+        <text class="arrow">›</text>
+      </view>
+
+      <view class="divider"></view>
+
+      <view class="form-item">
+        <view class="label required">数量</view>
+        <view class="stepper">
+          <view class="stepper-btn minus" bindtap="decreaseQuantity">-</view>
+          <input 
+            class="stepper-input" 
+            type="number" 
+            value="{{formData.quantity}}" 
+            bindinput="handleQuantityInput"
+          />
+          <view class="stepper-btn plus" bindtap="increaseQuantity">+</view>
+        </view>
+      </view>
+      
+      <view class="divider"></view>
+
+      <view class="form-item">
+        <view class="label">单位</view>
+        <picker 
+          bindchange="handleUnitChange" 
+          value="{{unitIndex}}" 
+          range="{{units}}"
+        >
+          <view class="picker {{unitIndex !== null ? '' : 'placeholder'}}">
+            {{unitIndex !== null ? units[unitIndex] : '请选择单位'}}
+          </view>
+        </picker>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+    
+    <!-- 备注信息 -->
+    <view class="section-title">其他信息</view>
+    <view class="form-card">
+      <view class="form-item column">
+        <view class="label">用法用量</view>
+        <textarea 
+          class="textarea" 
+          name="usage" 
+          placeholder="请输入用法用量" 
+          auto-height
+          value="{{formData.usage}}"
+        />
+      </view>
+      
+      <view class="divider"></view>
+      
+      <view class="form-item column">
+        <view class="label">备注</view>
+        <textarea 
+          class="textarea" 
+          name="notes" 
+          placeholder="添加备注信息..." 
+          auto-height
+          value="{{formData.notes}}"
+        />
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="bottom-bar safe-area-bottom">
+      <button class="submit-btn" form-type="submit">保存药品</button>
+    </view>
+  </form>
+</view>

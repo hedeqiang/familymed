@@ -1,0 +1,51 @@
+<!--pages/login/login.wxml-->
+<view class="login-container">
+  <!-- 背景装饰 -->
+  <view class="bg-decoration">
+    <view class="circle circle-1"></view>
+    <view class="circle circle-2"></view>
+    <view class="circle circle-3"></view>
+  </view>
+
+  <!-- Logo 区域 -->
+  <view class="logo-section">
+    <view class="logo-icon">💊</view>
+    <view class="app-name">家庭药箱管家</view>
+    <view class="app-slogan">智能守护 健康相伴</view>
+  </view>
+
+  <!-- 功能卡片 -->
+  <view class="features-section">
+    <view class="feature-card">
+      <view class="feature-icon">🔍</view>
+      <view class="feature-text">智能识别</view>
+    </view>
+    <view class="feature-card">
+      <view class="feature-icon">⏰</view>
+      <view class="feature-text">过期提醒</view>
+    </view>
+    <view class="feature-card">
+      <view class="feature-icon">👨‍👩‍👧‍👦</view>
+      <view class="feature-text">家庭共享</view>
+    </view>
+  </view>
+
+  <!-- 登录按钮 -->
+  <view class="login-section">
+    <button
+      class="login-btn {{isLoading ? 'loading' : ''}}"
+      bindtap="handleLogin"
+      disabled="{{isLoading}}"
+    >
+      <text wx:if="{{!isLoading}}">微信一键登录</text>
+      <text wx:else>登录中...</text>
+    </button>
+
+    <view class="privacy-text">
+      登录即表示同意
+      <text class="link">《用户协议》</text>
+      和
+      <text class="link">《隐私政策》</text>
+    </view>
+  </view>
+</view>

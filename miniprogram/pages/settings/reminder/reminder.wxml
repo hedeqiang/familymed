@@ -1,0 +1,47 @@
+<!--pages/settings/reminder/reminder.wxml-->
+<view class="container">
+  <view class="section-title">过期提醒</view>
+  <view class="settings-list">
+    <view class="setting-item">
+      <view class="setting-info">
+        <view class="setting-label">开启过期提醒</view>
+        <view class="setting-desc">当药品即将过期时发送通知</view>
+      </view>
+      <switch color="#10B981" checked="{{settings.enableExpiry}}" bindchange="toggleExpiry" />
+    </view>
+    
+    <view class="setting-item" wx:if="{{settings.enableExpiry}}">
+      <view class="setting-info">
+        <view class="setting-label">提前提醒时间</view>
+      </view>
+      <picker bindchange="handleDaysChange" value="{{daysIndex}}" range="{{daysRange}}" range-key="label">
+        <view class="picker-value">
+          {{daysRange[daysIndex].label}} <text class="arrow">›</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="section-title">服药提醒</view>
+  <view class="settings-list">
+    <view class="setting-item">
+      <view class="setting-info">
+        <view class="setting-label">开启服药提醒</view>
+        <view class="setting-desc">按时提醒您服用药物</view>
+      </view>
+      <switch color="#10B981" checked="{{settings.enableIntake}}" bindchange="toggleIntake" />
+    </view>
+    
+    <view class="setting-item">
+      <view class="setting-info">
+        <view class="setting-label">微信服务通知</view>
+        <view class="setting-desc">通过微信服务号发送强提醒</view>
+      </view>
+      <switch color="#10B981" checked="{{settings.enableWechat}}" bindchange="toggleWechat" />
+    </view>
+  </view>
+
+  <view class="tips">
+    <text>提示：请确保在微信设置中允许接收“家庭药箱管家”的通知，以免错过重要提醒。</text>
+  </view>
+</view>

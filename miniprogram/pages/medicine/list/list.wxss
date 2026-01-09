@@ -1,0 +1,339 @@
+/* pages/medicine/list/list.wxss */
+.container {
+  min-height: 100vh;
+  padding: 0 0 32rpx 0; /* 底部留白 */
+  background-color: var(--bg-page);
+}
+
+/* 顶部搜索区 */
+.search-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-page);
+  padding: 24rpx 32rpx;
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.search-bar {
+  flex: 1;
+  height: 80rpx;
+  background-color: #FFFFFF;
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  padding: 0 32rpx;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.search-bar:focus-within {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2rpx);
+}
+
+.search-icon {
+  font-size: 32rpx;
+  margin-right: 16rpx;
+  opacity: 0.5;
+}
+
+.search-input {
+  flex: 1;
+  height: 100%;
+  font-size: 28rpx;
+  color: var(--text-primary);
+}
+
+.placeholder {
+  color: var(--text-placeholder);
+}
+
+.clear-icon {
+  padding: 10rpx;
+  color: var(--text-secondary);
+  font-size: 24rpx;
+}
+
+.scan-btn {
+  width: 80rpx;
+  height: 80rpx;
+  background-color: #FFFFFF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.scan-btn:active {
+  transform: scale(0.95);
+  background-color: var(--gray-50);
+}
+
+.scan-icon {
+  font-size: 40rpx;
+}
+
+/* 筛选 Tabs */
+.filter-tabs {
+  display: flex;
+  white-space: nowrap;
+  padding: 0 32rpx 24rpx;
+  gap: 24rpx;
+}
+
+.tab-item {
+  display: inline-block;
+  padding: 12rpx 32rpx;
+  background-color: #FFFFFF;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  border: 1rpx solid transparent;
+  transition: all 0.3s ease;
+}
+
+.tab-item.active {
+  background-color: var(--primary-50);
+  color: var(--primary-600);
+  border-color: var(--primary-200);
+  font-weight: 500;
+}
+
+/* 列表区域 */
+.medicine-list {
+  padding: 0 32rpx;
+}
+
+.medicine-card {
+  background-color: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  display: flex;
+  gap: 24rpx;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.medicine-card:active {
+  transform: scale(0.99);
+  background-color: var(--gray-50);
+}
+
+.card-left {
+  flex-shrink: 0;
+}
+
+.medicine-thumb {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 16rpx;
+  background-color: var(--gray-100);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.medicine-thumb image {
+  width: 100%;
+  height: 100%;
+}
+
+.thumb-placeholder {
+  font-size: 64rpx;
+}
+
+.card-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8rpx;
+}
+
+.medicine-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.tag-list {
+  display: flex;
+  gap: 8rpx;
+}
+
+.tag {
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  font-weight: 500;
+}
+
+.tag-expiring {
+  background-color: var(--orange-50);
+  color: var(--orange-600);
+}
+
+.tag-expired {
+  background-color: var(--red-50);
+  color: var(--red-600);
+}
+
+.spec {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+.location-badge {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  background-color: var(--gray-100);
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.stock-badge {
+  font-size: 22rpx;
+  color: var(--primary-600);
+  background-color: var(--primary-50);
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.stock-badge.warning {
+  color: var(--orange-600);
+  background-color: var(--orange-50);
+}
+
+.expiry-row {
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: var(--text-disabled);
+}
+
+.text-red {
+  color: var(--red-500);
+  font-weight: 500;
+}
+
+/* 空状态 */
+.empty-state {
+  padding-top: 120rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-image {
+  font-size: 120rpx;
+  margin-bottom: 32rpx;
+  opacity: 0.8;
+}
+
+.empty-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16rpx;
+}
+
+.empty-desc {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  margin-bottom: 48rpx;
+}
+
+.add-btn {
+  background: var(--gradient-primary);
+  color: #FFFFFF;
+  border-radius: 48rpx;
+  padding: 0 64rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  font-size: 30rpx;
+  font-weight: 500;
+  box-shadow: var(--shadow-primary);
+  border: none;
+}
+
+.add-btn:active {
+  opacity: 0.9;
+  transform: translateY(2rpx);
+}
+
+/* 悬浮按钮 */
+.fab-btn {
+  position: fixed;
+  right: 32rpx;
+  bottom: 64rpx;
+  width: 112rpx;
+  height: 112rpx;
+  background: var(--gradient-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg);
+  z-index: 900;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fab-btn:active {
+  transform: scale(0.9) rotate(90deg);
+}
+
+.fab-btn .plus {
+  color: #FFFFFF;
+  font-size: 64rpx;
+  font-weight: 300;
+  margin-top: -8rpx;
+}
+
+/* Loading */
+.loading-more, .no-more {
+  padding: 32rpx 0;
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--text-disabled);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+}
+
+.spinner {
+  width: 32rpx;
+  height: 32rpx;
+  border: 4rpx solid var(--gray-200);
+  border-top-color: var(--primary-500);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
