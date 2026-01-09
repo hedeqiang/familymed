@@ -1,0 +1,47 @@
+server:
+  port: 8080
+  mode: debug  # debug/release
+
+database:
+  mysql:
+    host: localhost
+    port: 3306
+    database: familymed
+    username: root
+    password: ""
+    max_idle_conns: 10
+    max_open_conns: 100
+    conn_max_lifetime: 3600  # seconds
+  redis:
+    host: localhost
+    port: 6379
+    password: ""
+    db: 0
+    pool_size: 10
+
+jwt:
+  secret: "your-secret-key-change-in-production"
+  expire_hours: 720  # 30天
+
+wechat:
+  mini_program:
+    app_id: ""
+    app_secret: ""
+
+oss:
+  provider: aliyun  # aliyun/qiniu
+  endpoint: ""
+  access_key_id: ""
+  access_key_secret: ""
+  bucket: ""
+
+ai:
+  ocr:
+    provider: aliyun  # aliyun/baidu
+    app_key: ""
+    app_secret: ""
+  llm:
+    provider: openai  # openai/wenxin/qwen
+    api_key: ""
+    model: gpt-4
+    base_url: "https://api.openai.com/v1"

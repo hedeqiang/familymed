@@ -1,0 +1,27 @@
+server:
+  port: 8080
+  mode: debug
+
+database:
+  mysql:
+    host: localhost
+    port: 3306
+    database: familymed_dev
+    username: root
+    password: ""
+    max_idle_conns: 5
+    max_open_conns: 20
+  redis:
+    host: localhost
+    port: 6379
+    password: ""
+    db: 0
+
+jwt:
+  secret: "dev-secret-key"
+  expire_hours: 720
+
+wechat:
+  mini_program:
+    app_id: "your_dev_appid"
+    app_secret: "your_dev_secret"
