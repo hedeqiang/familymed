@@ -78,10 +78,11 @@ type OCRConfig struct {
 }
 
 type LLMConfig struct {
-	Provider string `mapstructure:"provider"`
-	APIKey   string `mapstructure:"api_key"`
-	Model    string `mapstructure:"model"`
-	BaseURL  string `mapstructure:"base_url"`
+	Provider  string `mapstructure:"provider"`
+	APIKey    string `mapstructure:"api_key"`
+	Model     string `mapstructure:"model"`
+	BaseURL   string `mapstructure:"base_url"`
+	MaxTokens int    `mapstructure:"max_tokens"`
 }
 
 var AppConfig *Config

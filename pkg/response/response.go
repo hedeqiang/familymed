@@ -21,59 +21,69 @@ const (
 	CodeSuccess = 0
 
 	// 通用错误 1000-1999
-	CodeError           = 1000
-	CodeInvalidParams   = 1001
-	CodeUnauthorized    = 1002
-	CodeForbidden       = 1003
-	CodeNotFound        = 1004
-	CodeInternalError   = 1005
+	CodeError              = 1000
+	CodeInvalidParams      = 1001
+	CodeUnauthorized       = 1002
+	CodeForbidden          = 1003
+	CodeNotFound           = 1004
+	CodeInternalError      = 1005
 	CodeServiceUnavailable = 1006
+	CodeServerError        = 1007
 
 	// 用户相关 2000-2999
-	CodeUserNotFound    = 2000
-	CodeUserExists      = 2001
-	CodePasswordWrong   = 2002
-	CodeTokenInvalid    = 2003
-	CodeTokenExpired    = 2004
+	CodeUserNotFound  = 2000
+	CodeUserExists    = 2001
+	CodePasswordWrong = 2002
+	CodeTokenInvalid  = 2003
+	CodeTokenExpired  = 2004
 
 	// 药品相关 3000-3999
-	CodeMedicineNotFound = 3000
-	CodeMedicineExpired  = 3001
-	CodeMedicineExists   = 3002
+	CodeMedicineNotFound        = 3000
+	CodeMedicineExpired         = 3001
+	CodeMedicineExists          = 3002
+	CodeMedicineCreateFailed    = 3003
+	CodeMedicineUpdateFailed    = 3004
+	CodeMedicineDeleteFailed    = 3005
+	CodeMedicineRecognizeFailed = 3006
 
 	// 提醒相关 4000-4999
 	CodeReminderNotFound = 4000
 	CodeReminderExists   = 4001
 
 	// AI相关 5000-5999
-	CodeAIServiceError   = 5000
-	CodeOCRFailed        = 5001
-	CodeLLMFailed        = 5002
+	CodeAIServiceError = 5000
+	CodeOCRFailed      = 5001
+	CodeLLMFailed      = 5002
 )
 
 // 错误消息映射
 var errMsg = map[int]string{
-	CodeSuccess:             "success",
-	CodeError:               "操作失败",
-	CodeInvalidParams:       "参数错误",
-	CodeUnauthorized:        "未授权",
-	CodeForbidden:           "禁止访问",
-	CodeNotFound:            "资源不存在",
-	CodeInternalError:       "服务器内部错误",
-	CodeServiceUnavailable:  "服务不可用",
-	CodeUserNotFound:        "用户不存在",
-	CodeUserExists:          "用户已存在",
-	CodePasswordWrong:       "密码错误",
-	CodeTokenInvalid:        "Token无效",
-	CodeTokenExpired:        "Token已过期",
-	CodeMedicineNotFound:    "药品不存在",
-	CodeMedicineExpired:     "药品已过期",
-	CodeMedicineExists:      "药品已存在",
-	CodeReminderNotFound:    "提醒不存在",
-	CodeReminderExists:      "提醒已存在",
-	CodeAIServiceError:      "AI服务错误",
-	CodeOCRFailed:           "图片识别失败",
-	CodeLLMFailed:           "智能问答失败",
+	CodeSuccess:                 "success",
+	CodeError:                   "操作失败",
+	CodeInvalidParams:           "参数错误",
+	CodeUnauthorized:            "未授权",
+	CodeForbidden:               "禁止访问",
+	CodeNotFound:                "资源不存在",
+	CodeInternalError:           "服务器内部错误",
+	CodeServiceUnavailable:      "服务不可用",
+	CodeServerError:             "服务器错误",
+	CodeUserNotFound:            "用户不存在",
+	CodeUserExists:              "用户已存在",
+	CodePasswordWrong:           "密码错误",
+	CodeTokenInvalid:            "Token无效",
+	CodeTokenExpired:            "Token已过期",
+	CodeMedicineNotFound:        "药品不存在",
+	CodeMedicineExpired:         "药品已过期",
+	CodeMedicineExists:          "药品已存在",
+	CodeMedicineCreateFailed:    "添加药品失败",
+	CodeMedicineUpdateFailed:    "更新药品失败",
+	CodeMedicineDeleteFailed:    "删除药品失败",
+	CodeMedicineRecognizeFailed: "药品识别失败",
+	CodeReminderNotFound:        "提醒不存在",
+	CodeReminderExists:          "提醒已存在",
+	CodeAIServiceError:          "AI服务错误",
+	CodeOCRFailed:               "图片识别失败",
+	CodeLLMFailed:               "智能问答失败",
 }
 
 // GetMsg 获取错误消息
