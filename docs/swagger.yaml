@@ -1,0 +1,960 @@
+basePath: /api/v1
+definitions:
+  entity.Location:
+    properties:
+      created_at:
+        type: string
+      family_id:
+        type: integer
+      icon:
+        type: string
+      id:
+        type: integer
+      level:
+        type: integer
+      name:
+        type: string
+      parent_id:
+        type: integer
+      sort_order:
+        type: integer
+    type: object
+  entity.Medicine:
+    properties:
+      approval_number:
+        type: string
+      barcode:
+        type: string
+      category:
+        type: string
+      common_name:
+        type: string
+      contraindications:
+        type: string
+      created_at:
+        type: string
+      dosage_form:
+        type: string
+      id:
+        type: integer
+      images:
+        items:
+          type: string
+        type: array
+      indications:
+        type: string
+      interactions:
+        type: string
+      manufacturer:
+        type: string
+      name:
+        type: string
+      otc_type:
+        description: 1:甲类 2:乙类 0:处方药
+        type: integer
+      pinyin:
+        type: string
+      precautions:
+        type: string
+      side_effects:
+        type: string
+      spec:
+        type: string
+      status:
+        description: 1:正常 0:下架
+        type: integer
+      storage:
+        type: string
+      updated_at:
+        type: string
+      usage_dosage:
+        type: string
+    type: object
+  entity.User:
+    properties:
+      avatar:
+        type: string
+      created_at:
+        type: string
+      gender:
+        description: 0:未知 1:男 2:女
+        type: integer
+      id:
+        type: integer
+      nickname:
+        type: string
+      openid:
+        type: string
+      phone:
+        type: string
+      status:
+        description: 1:正常 0:禁用
+        type: integer
+      union_id:
+        type: string
+      updated_at:
+        type: string
+      vip_expire_at:
+        type: string
+      vip_level:
+        type: integer
+    type: object
+  entity.UserMedicine:
+    properties:
+      barcode:
+        type: string
+      batch_number:
+        type: string
+      created_at:
+        type: string
+      expire_date:
+        type: string
+      family_id:
+        type: integer
+      id:
+        type: integer
+      images:
+        items:
+          type: string
+        type: array
+      location_id:
+        type: integer
+      manufacturer:
+        type: string
+      medicine_id:
+        type: integer
+      member_id:
+        type: integer
+      name:
+        type: string
+      notes:
+        type: string
+      production_date:
+        type: string
+      purchase_date:
+        type: string
+      purchase_price:
+        type: number
+      quantity:
+        type: integer
+      safe_stock:
+        type: integer
+      spec:
+        type: string
+      status:
+        description: 1:正常 2:即将过期 3:已过期 0:已删除
+        type: integer
+      unit:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  request.AddMedicineRequest:
+    properties:
+      barcode:
+        type: string
+      batch_number:
+        type: string
+      expire_date:
+        type: string
+      images:
+        items:
+          type: string
+        type: array
+      location_id:
+        type: integer
+      manufacturer:
+        type: string
+      member_id:
+        type: integer
+      name:
+        type: string
+      notes:
+        type: string
+      production_date:
+        type: string
+      purchase_date:
+        type: string
+      purchase_price:
+        type: number
+      quantity:
+        type: integer
+      safe_stock:
+        type: integer
+      spec:
+        type: string
+      unit:
+        type: string
+    required:
+    - expire_date
+    - name
+    type: object
+  request.CreateLocationRequest:
+    properties:
+      icon:
+        type: string
+      name:
+        type: string
+      parent_id:
+        type: integer
+      sort_order:
+        type: integer
+    required:
+    - name
+    type: object
+  request.MedicineRecognizeRequest:
+    properties:
+      image_url:
+        type: string
+    required:
+    - image_url
+    type: object
+  request.UpdateLocationRequest:
+    properties:
+      icon:
+        type: string
+      name:
+        type: string
+      sort_order:
+        type: integer
+    type: object
+  request.UpdateMedicineRequest:
+    properties:
+      expire_date:
+        type: string
+      images:
+        items:
+          type: string
+        type: array
+      location_id:
+        type: integer
+      notes:
+        type: string
+      quantity:
+        type: integer
+      safe_stock:
+        type: integer
+    type: object
+  request.UserLoginRequest:
+    properties:
+      code:
+        description: 微信登录code
+        type: string
+    required:
+    - code
+    type: object
+  request.UserProfileRequest:
+    properties:
+      avatar:
+        type: string
+      gender:
+        type: integer
+      nickname:
+        type: string
+      phone:
+        type: string
+    type: object
+  response.LocationWithChildren:
+    properties:
+      children:
+        items:
+          $ref: '#/definitions/response.LocationWithChildren'
+        type: array
+      created_at:
+        type: string
+      family_id:
+        type: integer
+      icon:
+        type: string
+      id:
+        type: integer
+      level:
+        type: integer
+      name:
+        type: string
+      parent_id:
+        type: integer
+      sort_order:
+        type: integer
+    type: object
+  response.MedicineRecognizeResponse:
+    properties:
+      approval_number:
+        type: string
+      barcode:
+        type: string
+      confidence:
+        type: number
+      expire_date:
+        type: string
+      manufacturer:
+        type: string
+      name:
+        type: string
+      spec:
+        type: string
+    type: object
+  response.Response:
+    description: API统一响应格式
+    properties:
+      code:
+        description: 响应码,0表示成功
+        example: 0
+        type: integer
+      data:
+        description: 响应数据
+      message:
+        description: 响应消息
+        example: success
+        type: string
+      timestamp:
+        description: 时间戳
+        example: 1704835200
+        type: integer
+    type: object
+  response.UserLoginResponse:
+    properties:
+      token:
+        type: string
+      user_info:
+        $ref: '#/definitions/entity.User'
+    type: object
+externalDocs:
+  description: OpenAPI规范
+  url: https://swagger.io/resources/open-api/
+host: localhost:8080
+info:
+  contact:
+    email: support@familymed.com
+    name: API Support
+    url: https://familymed.com/support
+  description: 基于AI技术的智能家庭用药安全管理工具API文档
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  termsOfService: https://familymed.com/terms
+  title: 家庭药箱管家 API
+  version: "1.0"
+paths:
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      description: 通过微信小程序code换取OpenID并生成JWT Token
+      parameters:
+      - description: 登录请求
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/request.UserLoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 登录成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/response.UserLoginResponse'
+              type: object
+        "400":
+          description: 参数错误
+          schema:
+            $ref: '#/definitions/response.Response'
+        "500":
+          description: 微信服务异常或服务器错误
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: 微信小程序登录
+      tags:
+      - 认证
+  /family/{family_id}/locations:
+    get:
+      consumes:
+      - application/json
+      description: 获取家庭的所有位置(平铺列表)
+      parameters:
+      - description: 家庭ID
+        in: path
+        name: family_id
+        required: true
+        type: integer
+      - description: 父位置ID(获取子位置)
+        in: query
+        name: parent_id
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/entity.Location'
+                  type: array
+              type: object
+      summary: 获取家庭位置列表
+      tags:
+      - location
+    post:
+      consumes:
+      - application/json
+      description: 在家庭中创建新的位置
+      parameters:
+      - description: 家庭ID
+        in: path
+        name: family_id
+        required: true
+        type: integer
+      - description: 位置信息
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.CreateLocationRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Location'
+              type: object
+      summary: 创建位置
+      tags:
+      - location
+  /family/{family_id}/locations/{location_id}:
+    delete:
+      consumes:
+      - application/json
+      description: 删除指定位置(不能有子位置)
+      parameters:
+      - description: 家庭ID
+        in: path
+        name: family_id
+        required: true
+        type: integer
+      - description: 位置ID
+        in: path
+        name: location_id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: 删除位置
+      tags:
+      - location
+    get:
+      consumes:
+      - application/json
+      description: 获取指定位置的详细信息
+      parameters:
+      - description: 家庭ID
+        in: path
+        name: family_id
+        required: true
+        type: integer
+      - description: 位置ID
+        in: path
+        name: location_id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Location'
+              type: object
+      summary: 获取位置详情
+      tags:
+      - location
+    put:
+      consumes:
+      - application/json
+      description: 更新已有位置的信息
+      parameters:
+      - description: 家庭ID
+        in: path
+        name: family_id
+        required: true
+        type: integer
+      - description: 位置ID
+        in: path
+        name: location_id
+        required: true
+        type: integer
+      - description: 更新内容
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.UpdateLocationRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: 更新位置信息
+      tags:
+      - location
+  /family/{family_id}/locations/tree:
+    get:
+      consumes:
+      - application/json
+      description: 获取家庭的位置树形结构
+      parameters:
+      - description: 家庭ID
+        in: path
+        name: family_id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/response.LocationWithChildren'
+                  type: array
+              type: object
+      summary: 获取位置树形结构
+      tags:
+      - location
+  /family/{family_id}/medicines:
+    get:
+      consumes:
+      - application/json
+      description: 获取家庭的药品列表,支持多条件筛选
+      parameters:
+      - description: 家庭ID
+        in: path
+        name: family_id
+        required: true
+        type: integer
+      - description: 位置ID
+        in: query
+        name: location_id
+        type: integer
+      - description: 成员ID
+        in: query
+        name: member_id
+        type: integer
+      - description: '状态: 1正常 2即将过期 3已过期'
+        in: query
+        name: status
+        type: integer
+      - description: 搜索关键词
+        in: query
+        name: keyword
+        type: string
+      - default: 1
+        description: 页码
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  properties:
+                    list:
+                      items:
+                        $ref: '#/definitions/entity.UserMedicine'
+                      type: array
+                    page:
+                      type: integer
+                    page_size:
+                      type: integer
+                    total:
+                      format: int64
+                      type: integer
+                  type: object
+              type: object
+      summary: 获取家庭药品列表
+      tags:
+      - medicine
+    post:
+      consumes:
+      - application/json
+      description: 添加新的药品记录
+      parameters:
+      - description: 家庭ID
+        in: path
+        name: family_id
+        required: true
+        type: integer
+      - description: 药品信息
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.AddMedicineRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.UserMedicine'
+              type: object
+      summary: 添加药品到家庭药箱
+      tags:
+      - medicine
+  /family/{family_id}/medicines/{medicine_id}:
+    delete:
+      consumes:
+      - application/json
+      description: 删除指定药品(软删除)
+      parameters:
+      - description: 家庭ID
+        in: path
+        name: family_id
+        required: true
+        type: integer
+      - description: 药品ID
+        in: path
+        name: medicine_id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: 删除药品
+      tags:
+      - medicine
+    get:
+      consumes:
+      - application/json
+      description: 获取指定药品的详细信息
+      parameters:
+      - description: 家庭ID
+        in: path
+        name: family_id
+        required: true
+        type: integer
+      - description: 药品ID
+        in: path
+        name: medicine_id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.UserMedicine'
+              type: object
+      summary: 获取药品详情
+      tags:
+      - medicine
+    put:
+      consumes:
+      - application/json
+      description: 更新已有药品的信息
+      parameters:
+      - description: 家庭ID
+        in: path
+        name: family_id
+        required: true
+        type: integer
+      - description: 药品ID
+        in: path
+        name: medicine_id
+        required: true
+        type: integer
+      - description: 更新内容
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.UpdateMedicineRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: 更新药品信息
+      tags:
+      - medicine
+  /family/{family_id}/medicines/expiring:
+    get:
+      consumes:
+      - application/json
+      description: 获取指定天数内即将过期的药品列表
+      parameters:
+      - description: 家庭ID
+        in: path
+        name: family_id
+        required: true
+        type: integer
+      - default: 30
+        description: 天数
+        in: query
+        name: days
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/entity.UserMedicine'
+                  type: array
+              type: object
+      summary: 获取即将过期的药品
+      tags:
+      - medicine
+  /medicines/barcode:
+    get:
+      consumes:
+      - application/json
+      description: 从药品基础库查找条形码对应的药品
+      parameters:
+      - description: 条形码
+        in: query
+        name: barcode
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Medicine'
+              type: object
+        "400":
+          description: 参数错误
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: 药品不存在
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - Bearer: []
+      summary: 根据条形码获取药品信息
+      tags:
+      - medicine
+  /medicines/recognize:
+    post:
+      consumes:
+      - application/json
+      description: 通过图片URL识别药品信息
+      parameters:
+      - description: 识别请求
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.MedicineRecognizeRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/response.MedicineRecognizeResponse'
+              type: object
+        "400":
+          description: 参数错误
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - Bearer: []
+      summary: OCR识别药品信息
+      tags:
+      - medicine
+  /medicines/search:
+    get:
+      consumes:
+      - application/json
+      description: 根据关键词搜索药品基础库
+      parameters:
+      - description: 搜索关键词
+        in: query
+        name: keyword
+        required: true
+        type: string
+      - default: 10
+        description: 返回数量限制
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/entity.Medicine'
+                  type: array
+              type: object
+        "400":
+          description: 参数错误
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - Bearer: []
+      - Bearer: []
+      summary: 搜索药品基础库
+      tags:
+      - medicine
+  /user/profile:
+    get:
+      consumes:
+      - application/json
+      description: 获取当前登录用户的详细信息
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.User'
+              type: object
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: 用户不存在
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - Bearer: []
+      summary: 获取用户信息
+      tags:
+      - 用户
+    put:
+      consumes:
+      - application/json
+      description: 更新当前用户的昵称、头像、性别、手机号等信息
+      parameters:
+      - description: 用户信息
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/request.UserProfileRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 更新成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.User'
+              type: object
+        "400":
+          description: 参数错误
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - Bearer: []
+      summary: 更新用户信息
+      tags:
+      - 用户
+securityDefinitions:
+  Bearer:
+    description: 'JWT认证token,格式: Bearer {token}'
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

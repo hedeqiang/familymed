@@ -30,13 +30,16 @@ func NewAuthHandler() *AuthHandler {
 }
 
 // Login 微信小程序登录
-// @Summary 微信登录
+// @Summary 微信小程序登录
+// @Description 通过微信小程序code换取OpenID并生成JWT Token
 // @Tags 认证
 // @Accept json
 // @Produce json
 // @Param req body request.UserLoginRequest true "登录请求"
-// @Success 200 {object} response.Response{data=dto.UserLoginResponse}
-// @Router /api/v1/auth/login [post]
+// @Success 200 {object} response.Response{data=response.UserLoginResponse} "登录成功"
+// @Failure 400 {object} response.Response "参数错误"
+// @Failure 500 {object} response.Response "微信服务异常或服务器错误"
+// @Router /auth/login [post]
 func (h *AuthHandler) Login(c *gin.Context) {
 	var req request.UserLoginRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -74,11 +77,15 @@ func (h *AuthHandler) Login(c *gin.Context) {
 
 // GetProfile 获取用户信息
 // @Summary 获取用户信息
+// @Description 获取当前登录用户的详细信息
 // @Tags 用户
+// @Accept json
 // @Produce json
-// @Success 200 {object} response.Response{data=model.User}
-// @Router /api/v1/user/profile [get]
 // @Security Bearer
+// @Success 200 {object} response.Response{data=entity.User} "成功"
+// @Failure 401 {object} response.Response "未授权"
+// @Failure 404 {object} response.Response "用户不存在"
+// @Router /user/profile [get]
 func (h *AuthHandler) GetProfile(c *gin.Context) {
 	// 从上下文获取用户ID (由JWT中间件设置)
 	userID, exists := c.Get("user_id")
@@ -98,13 +105,16 @@ func (h *AuthHandler) GetProfile(c *gin.Context) {
 
 // UpdateProfile 更新用户信息
 // @Summary 更新用户信息
+// @Description 更新当前用户的昵称、头像、性别、手机号等信息
 // @Tags 用户
 // @Accept json
 // @Produce json
-// @Param req body request.UserProfileRequest true "用户信息"
-// @Success 200 {object} response.Response
-// @Router /api/v1/user/profile [put]
 // @Security Bearer
+// @Param req body request.UserProfileRequest true "用户信息"
+// @Success 200 {object} response.Response{data=entity.User} "更新成功"
+// @Failure 400 {object} response.Response "参数错误"
+// @Failure 401 {object} response.Response "未授权"
+// @Router /user/profile [put]
 func (h *AuthHandler) UpdateProfile(c *gin.Context) {
 	userID, exists := c.Get("user_id")
 	if !exists {

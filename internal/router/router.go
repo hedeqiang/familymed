@@ -3,6 +3,9 @@ package router
 import (
 	"github.com/gin-gonic/gin"
 	"github.com/hedeqiang/familymed/internal/middleware"
+	swaggerFiles "github.com/swaggo/files"
+	ginSwagger "github.com/swaggo/gin-swagger"
+	_ "github.com/hedeqiang/familymed/docs" // 导入生成的docs包
 )
 
 // Setup 设置所有路由
@@ -11,6 +14,11 @@ func Setup() *gin.Engine {
 
 	// 全局中间件
 	setupMiddleware(r)
+
+	// Swagger文档路由 (仅在开发环境启用)
+	if gin.Mode() != gin.ReleaseMode {
+		r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
+	}
 
 	// 注册API路由
 	registerAPIRoutes(r)

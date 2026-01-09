@@ -8,11 +8,12 @@ import (
 )
 
 // Response 统一响应结构
+// @Description API统一响应格式
 type Response struct {
-	Code      int         `json:"code"`
-	Message   string      `json:"message"`
-	Data      interface{} `json:"data,omitempty"`
-	Timestamp int64       `json:"timestamp"`
+	Code      int         `json:"code" example:"0"`                    // 响应码,0表示成功
+	Message   string      `json:"message" example:"success"`           // 响应消息
+	Data      interface{} `json:"data,omitempty"`                      // 响应数据
+	Timestamp int64       `json:"timestamp" example:"1704835200"`      // 时间戳
 }
 
 // 错误码定义

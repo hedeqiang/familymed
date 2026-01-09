@@ -28,9 +28,12 @@ func NewMedicineHandler() *MedicineHandler {
 // @Tags medicine
 // @Accept json
 // @Produce json
+// @Security Bearer
+// @Failure 400 {object} response.Response "参数错误"
+// @Failure 401 {object} response.Response "未授权"
 // @Param request body request.MedicineRecognizeRequest true "识别请求"
-// @Success 200 {object} response.Response{data=dto.MedicineRecognizeResponse}
-// @Router /api/v1/medicines/recognize [post]
+// @Success 200 {object} response.Response{data=response.MedicineRecognizeResponse}
+// @Router /medicines/recognize [post]
 func (h *MedicineHandler) RecognizeMedicine(c *gin.Context) {
 	var req request.MedicineRecognizeRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -55,8 +58,14 @@ func (h *MedicineHandler) RecognizeMedicine(c *gin.Context) {
 // @Produce json
 // @Param keyword query string true "搜索关键词"
 // @Param limit query int false "返回数量限制" default(10)
-// @Success 200 {object} response.Response{data=[]model.Medicine}
-// @Router /api/v1/medicines/search [get]
+// @Security Bearer
+// @Failure 400 {object} response.Response "参数错误"
+// @Failure 401 {object} response.Response "未授权"
+// @Success 200 {object} response.Response{data=[]entity.Medicine}
+// @Security Bearer
+// @Failure 400 {object} response.Response "参数错误"
+// @Failure 401 {object} response.Response "未授权"
+// @Router /medicines/search [get]
 func (h *MedicineHandler) SearchMedicine(c *gin.Context) {
 	keyword := c.Query("keyword")
 	if keyword == "" {
@@ -86,8 +95,12 @@ func (h *MedicineHandler) SearchMedicine(c *gin.Context) {
 // @Accept json
 // @Produce json
 // @Param barcode query string true "条形码"
-// @Success 200 {object} response.Response{data=model.Medicine}
-// @Router /api/v1/medicines/barcode [get]
+// @Security Bearer
+// @Failure 400 {object} response.Response "参数错误"
+// @Failure 401 {object} response.Response "未授权"
+// @Failure 404 {object} response.Response "药品不存在"
+// @Success 200 {object} response.Response{data=entity.Medicine}
+// @Router /medicines/barcode [get]
 func (h *MedicineHandler) GetMedicineByBarcode(c *gin.Context) {
 	barcode := c.Query("barcode")
 	if barcode == "" {
@@ -112,8 +125,8 @@ func (h *MedicineHandler) GetMedicineByBarcode(c *gin.Context) {
 // @Produce json
 // @Param family_id path uint true "家庭ID"
 // @Param request body request.AddMedicineRequest true "药品信息"
-// @Success 200 {object} response.Response{data=model.UserMedicine}
-// @Router /api/v1/family/{family_id}/medicines [post]
+// @Success 200 {object} response.Response{data=entity.UserMedicine}
+// @Router /family/{family_id}/medicines [post]
 func (h *MedicineHandler) AddMedicine(c *gin.Context) {
 	familyIDStr := c.Param("family_id")
 	familyID, err := strconv.ParseUint(familyIDStr, 10, 32)
@@ -147,7 +160,7 @@ func (h *MedicineHandler) AddMedicine(c *gin.Context) {
 // @Param medicine_id path uint true "药品ID"
 // @Param request body request.UpdateMedicineRequest true "更新内容"
 // @Success 200 {object} response.Response
-// @Router /api/v1/family/{family_id}/medicines/{medicine_id} [put]
+// @Router /family/{family_id}/medicines/{medicine_id} [put]
 func (h *MedicineHandler) UpdateMedicine(c *gin.Context) {
 	familyIDStr := c.Param("family_id")
 	familyID, err := strconv.ParseUint(familyIDStr, 10, 32)
@@ -186,7 +199,7 @@ func (h *MedicineHandler) UpdateMedicine(c *gin.Context) {
 // @Param family_id path uint true "家庭ID"
 // @Param medicine_id path uint true "药品ID"
 // @Success 200 {object} response.Response
-// @Router /api/v1/family/{family_id}/medicines/{medicine_id} [delete]
+// @Router /family/{family_id}/medicines/{medicine_id} [delete]
 func (h *MedicineHandler) DeleteMedicine(c *gin.Context) {
 	familyIDStr := c.Param("family_id")
 	familyID, err := strconv.ParseUint(familyIDStr, 10, 32)
@@ -218,8 +231,8 @@ func (h *MedicineHandler) DeleteMedicine(c *gin.Context) {
 // @Produce json
 // @Param family_id path uint true "家庭ID"
 // @Param medicine_id path uint true "药品ID"
-// @Success 200 {object} response.Response{data=model.UserMedicine}
-// @Router /api/v1/family/{family_id}/medicines/{medicine_id} [get]
+// @Success 200 {object} response.Response{data=entity.UserMedicine}
+// @Router /family/{family_id}/medicines/{medicine_id} [get]
 func (h *MedicineHandler) GetMedicineDetail(c *gin.Context) {
 	familyIDStr := c.Param("family_id")
 	familyID, err := strconv.ParseUint(familyIDStr, 10, 32)
@@ -257,8 +270,8 @@ func (h *MedicineHandler) GetMedicineDetail(c *gin.Context) {
 // @Param keyword query string false "搜索关键词"
 // @Param page query int false "页码" default(1)
 // @Param page_size query int false "每页数量" default(20)
-// @Success 200 {object} response.Response{data=map[string]interface{}}
-// @Router /api/v1/family/{family_id}/medicines [get]
+// @Success 200 {object} response.Response{data=object{list=[]entity.UserMedicine,total=int64,page=int,page_size=int}}
+// @Router /family/{family_id}/medicines [get]
 func (h *MedicineHandler) GetMedicineList(c *gin.Context) {
 	familyIDStr := c.Param("family_id")
 	familyID, err := strconv.ParseUint(familyIDStr, 10, 32)
@@ -334,8 +347,8 @@ func (h *MedicineHandler) GetMedicineList(c *gin.Context) {
 // @Produce json
 // @Param family_id path uint true "家庭ID"
 // @Param days query int false "天数" default(30)
-// @Success 200 {object} response.Response{data=[]model.UserMedicine}
-// @Router /api/v1/family/{family_id}/medicines/expiring [get]
+// @Success 200 {object} response.Response{data=[]entity.UserMedicine}
+// @Router /family/{family_id}/medicines/expiring [get]
 func (h *MedicineHandler) GetExpiringMedicines(c *gin.Context) {
 	familyIDStr := c.Param("family_id")
 	familyID, err := strconv.ParseUint(familyIDStr, 10, 32)

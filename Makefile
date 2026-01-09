@@ -1,20 +1,22 @@
-.PHONY: help build run test clean migrate db-up db-down docker-build docker-run
+.PHONY: help build run test clean migrate db-up db-down docker-build docker-run swagger swagger-clean
 
 # 默认目标
 help:
 	@echo "FamilyMed - 家庭药箱管家"
 	@echo ""
 	@echo "Usage:"
-	@echo "  make build       - 编译项目"
-	@echo "  make run         - 运行项目"
-	@echo "  make test        - 运行测试"
-	@echo "  make clean       - 清理编译文件"
-	@echo "  make tidy        - 整理依赖"
-	@echo "  make migrate     - 运行数据库迁移"
-	@echo "  make db-up       - 启动数据库(Docker)"
-	@echo "  make db-down     - 停止数据库"
+	@echo "  make build        - 编译项目"
+	@echo "  make run          - 运行项目"
+	@echo "  make test         - 运行测试"
+	@echo "  make clean        - 清理编译文件"
+	@echo "  make tidy         - 整理依赖"
+	@echo "  make migrate      - 运行数据库迁移"
+	@echo "  make db-up        - 启动数据库(Docker)"
+	@echo "  make db-down      - 停止数据库"
 	@echo "  make docker-build - 构建Docker镜像"
-	@echo "  make docker-run  - 运行Docker容器"
+	@echo "  make docker-run   - 运行Docker容器"
+	@echo "  make swagger      - 生成Swagger文档"
+	@echo "  make swagger-clean - 清理Swagger文档"
 
 # 编译项目
 build:
@@ -81,3 +83,16 @@ docker-build:
 docker-run:
 	@echo "Running Docker container..."
 	@docker run -p 8080:8080 familymed:latest
+
+# 生成Swagger文档
+swagger:
+	@echo "Generating Swagger documentation..."
+	@swag init -g cmd/api/main.go -o docs
+	@echo "Swagger docs generated successfully!"
+	@echo "Access Swagger UI at: http://localhost:8080/swagger/index.html"
+
+# 清理Swagger文档
+swagger-clean:
+	@echo "Cleaning Swagger docs..."
+	@rm -rf docs/docs.go docs/swagger.json docs/swagger.yaml
+	@echo "Swagger docs cleaned!"

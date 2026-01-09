@@ -8,7 +8,11 @@
       "Bash(go build:*)",
       "Bash(find:*)",
       "Bash(git checkout:*)",
-      "Bash(gofmt:*)"
+      "Bash(gofmt:*)",
+      "Bash(go install:*)",
+      "Bash(swag init:*)",
+      "Bash(curl:*)",
+      "Bash(pkill:*)"
     ]
   }
 }

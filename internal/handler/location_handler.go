@@ -31,8 +31,8 @@ func NewLocationHandler() *LocationHandler {
 // @Produce json
 // @Param family_id path uint true "家庭ID"
 // @Param request body request.CreateLocationRequest true "位置信息"
-// @Success 200 {object} response.Response{data=model.Location}
-// @Router /api/v1/family/{family_id}/locations [post]
+// @Success 200 {object} response.Response{data=entity.Location}
+// @Router /family/{family_id}/locations [post]
 func (h *LocationHandler) CreateLocation(c *gin.Context) {
 	familyIDStr := c.Param("family_id")
 	familyID, err := strconv.ParseUint(familyIDStr, 10, 32)
@@ -66,7 +66,7 @@ func (h *LocationHandler) CreateLocation(c *gin.Context) {
 // @Param location_id path uint true "位置ID"
 // @Param request body request.UpdateLocationRequest true "更新内容"
 // @Success 200 {object} response.Response
-// @Router /api/v1/family/{family_id}/locations/{location_id} [put]
+// @Router /family/{family_id}/locations/{location_id} [put]
 func (h *LocationHandler) UpdateLocation(c *gin.Context) {
 	familyIDStr := c.Param("family_id")
 	familyID, err := strconv.ParseUint(familyIDStr, 10, 32)
@@ -105,7 +105,7 @@ func (h *LocationHandler) UpdateLocation(c *gin.Context) {
 // @Param family_id path uint true "家庭ID"
 // @Param location_id path uint true "位置ID"
 // @Success 200 {object} response.Response
-// @Router /api/v1/family/{family_id}/locations/{location_id} [delete]
+// @Router /family/{family_id}/locations/{location_id} [delete]
 func (h *LocationHandler) DeleteLocation(c *gin.Context) {
 	familyIDStr := c.Param("family_id")
 	familyID, err := strconv.ParseUint(familyIDStr, 10, 32)
@@ -137,8 +137,8 @@ func (h *LocationHandler) DeleteLocation(c *gin.Context) {
 // @Produce json
 // @Param family_id path uint true "家庭ID"
 // @Param location_id path uint true "位置ID"
-// @Success 200 {object} response.Response{data=model.Location}
-// @Router /api/v1/family/{family_id}/locations/{location_id} [get]
+// @Success 200 {object} response.Response{data=entity.Location}
+// @Router /family/{family_id}/locations/{location_id} [get]
 func (h *LocationHandler) GetLocationDetail(c *gin.Context) {
 	familyIDStr := c.Param("family_id")
 	familyID, err := strconv.ParseUint(familyIDStr, 10, 32)
@@ -172,7 +172,7 @@ func (h *LocationHandler) GetLocationDetail(c *gin.Context) {
 // @Param family_id path uint true "家庭ID"
 // @Param parent_id query uint false "父位置ID(获取子位置)"
 // @Success 200 {object} response.Response{data=[]entity.Location}
-// @Router /api/v1/family/{family_id}/locations [get]
+// @Router /family/{family_id}/locations [get]
 func (h *LocationHandler) GetLocationList(c *gin.Context) {
 	familyIDStr := c.Param("family_id")
 	familyID, err := strconv.ParseUint(familyIDStr, 10, 32)
@@ -214,8 +214,8 @@ func (h *LocationHandler) GetLocationList(c *gin.Context) {
 // @Accept json
 // @Produce json
 // @Param family_id path uint true "家庭ID"
-// @Success 200 {object} response.Response{data=[]dto.LocationWithChildren}
-// @Router /api/v1/family/{family_id}/locations/tree [get]
+// @Success 200 {object} response.Response{data=[]response.LocationWithChildren}
+// @Router /family/{family_id}/locations/tree [get]
 func (h *LocationHandler) GetLocationTree(c *gin.Context) {
 	familyIDStr := c.Param("family_id")
 	familyID, err := strconv.ParseUint(familyIDStr, 10, 32)
